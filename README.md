@@ -14,7 +14,7 @@ C’est un site statique, pensé d’abord pour le mobile, qui rassemble des inf
 URL de production : https://ltcc-us.vercel.app
 
 - Les formulaires sont des interfaces uniquement : aucun paiement ni envoi réel n’est effectué.
-- Les photographies sont des images libres (Unsplash, Pexels) et ne représentent pas des patients de la LTCC. Voir [\`/credits\`](https://ltcc-us.vercel.app/credits/).
+- Les photographies sont des images libres (Unsplash, Pexels) et ne représentent pas des patients de la LTCC. Voir [`/credits`](https://ltcc-us.vercel.app/credits/).
 - Plusieurs coordonnées et listes de centres sont marquées « À confirmer par la LTCC ».
 
 ## Stack
@@ -29,27 +29,27 @@ URL de production : https://ltcc-us.vercel.app
 
 ## Démarrage
 
-Prérequis : Node.js 22 (version 22.23.4 ou ultérieure, voir \`package.json\` et \`.nvmrc\`).
+Prérequis : Node.js 22 (version 22.23.4 ou ultérieure, voir `package.json` et `.nvmrc`).
 
-\`\`\`bash
+```bash
 git clone https://github.com/chals-stack/ltcc-site.git
 cd ltcc-site
 npm install
 npm run dev
-\`\`\`
+```
 
 | Commande | Description |
 | --- | --- |
-| \`npm install\` | Installe les dépendances du projet. |
-| \`npm run dev\` | Lance le serveur de développement local. |
-| \`npm run build\` | Génère le site statique dans le dossier \`dist/\`. |
-| \`npm run preview\` | Affiche localement le site généré dans \`dist/\`. |
+| `npm install` | Installe les dépendances du projet. |
+| `npm run dev` | Lance le serveur de développement local. |
+| `npm run build` | Génère le site statique dans le dossier `dist/`. |
+| `npm run preview` | Affiche localement le site généré dans `dist/`. |
 
-Le déploiement sur Vercel utilise la commande \`npm run build\` et le dossier de sortie \`dist/\`, tels que définis dans \`vercel.json\`.
+Le déploiement sur Vercel utilise la commande `npm run build` et le dossier de sortie `dist/`, tels que définis dans `vercel.json`.
 
 ## Structure
 
-\`\`\`text
+```text
 ltcc-site/
 ├── public/              # Fichiers statiques : logo, icônes, images, polices, manifeste
 ├── scripts/             # Script de génération des ressources graphiques
@@ -64,15 +64,15 @@ ltcc-site/
 ├── package.json         # Dépendances et commandes
 ├── tsconfig.json        # Configuration TypeScript
 └── AMELIORATIONS.md     # Journal des améliorations
-\`\`\`
+```
 
 ## Sécurité
 
-Le site en production applique une Content Security Policy (CSP) stricte, définie dans \`vercel.json\`.
+Le site en production applique une Content Security Policy (CSP) stricte, définie dans `vercel.json`.
 
 - Les scripts exécutables ne peuvent être chargés que depuis le site lui-même ; les scripts intégrés aux pages et les attributs d’événements intégrés sont interdits.
-- Lors de la génération, \`astro.config.mjs\` extrait les scripts et les feuilles de style intégrés aux pages vers des fichiers distincts dans \`/_astro/\`.
-- Le site interdit l’intégration de ses pages dans un cadre (\`frame-ancestors 'none'\`), les objets intégrés et l’envoi de formulaires vers d’autres domaines.
-- \`vercel.json\` ajoute également les en-têtes HSTS, \`X-Content-Type-Options\`, \`Referrer-Policy\`, \`Permissions-Policy\` et \`X-Frame-Options\`.
+- Lors de la génération, `astro.config.mjs` extrait les scripts et les feuilles de style intégrés aux pages vers des fichiers distincts dans `/_astro/`.
+- Le site interdit l’intégration de ses pages dans un cadre (`frame-ancestors 'none'`), les objets intégrés et l’envoi de formulaires vers d’autres domaines.
+- `vercel.json` ajoute également les en-têtes HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` et `X-Frame-Options`.
 
-Lors d’une modification, privilégiez les feuilles de style et les scripts externes. Ne versionnez jamais les fichiers \`.env\` ni aucun secret.
+Lors d’une modification, privilégiez les feuilles de style et les scripts externes. Ne versionnez jamais les fichiers `.env` ni aucun secret.
