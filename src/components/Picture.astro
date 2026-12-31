@@ -1,0 +1,46 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  loading?: "lazy" | "eager";
+  fetchpriority?: "high" | "low" | "auto";
+  sizes?: string;
+  decorative?: boolean;
+  class?: string;
+}
+
+const {
+  src,
+  alt,
+  width,
+  height,
+  loading = "lazy",
+  fetchpriority,
+  sizes = "(max-width: 800px) 92vw, 800px",
+  decorative = false,
+  class: className,
+} = Astro.props;
+
+const file = src.split("/").pop() ?? "";
+const stem = file.replace(/-(?:720|800|900)\.webp$/, "").replace(/\.webp$/, "");
+const webp800 = `/images/${stem}-800.webp`;
+const webpFull = `/images/${stem}.webp`;
+const avif800 = `/images/${stem}-800.avif`;
+const avifFull = `/images/${stem}.avif`;
+---
+<picture class={className}>
+  <source type="image/avif" srcset={`${avif800} 800w, ${avifFull} 1400w`} sizes={sizes} />
+  <source type="image/webp" srcset={`${webp800} 800w, ${webpFull} 1400w`} sizes={sizes} />
+  <img
+    src={webp800}
+    alt={decorative ? "" : alt}
+    width={width}
+    height={height}
+    loading={loading}
+    decoding="async"
+    fetchpriority={fetchpriority}
+    aria-hidden={decorative ? "true" : undefined}
+  />
+</picture>

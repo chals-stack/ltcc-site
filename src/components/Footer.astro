@@ -1,0 +1,325 @@
+---
+import { site } from "../data/site";
+import Logo from "./Logo.astro";
+
+const year = new Date().getFullYear();
+---
+<section class="footer-pre" aria-label="Contact rapide">
+  <div class="wrap footer-pre-inner">
+    <div class="footer-pill">
+      <Logo size={30} />
+      <a class="footer-pill-mail" href={`mailto:${site.email}`}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <rect x="3.5" y="5.5" width="17" height="13" rx="2"></rect>
+          <path d="m4.5 7.5 7.5 6 7.5-6"></path>
+        </svg>
+        <span>{site.email}</span>
+      </a>
+      <a class="footer-pill-phone" href="tel:+22890159194" aria-label="Appeler le (+228) 90 15 91 94">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M6.6 3.8h2.6l1.3 3.6-1.7 1.2a11 11 0 0 0 6.6 6.6l1.2-1.7 3.6 1.3v2.6a1.8 1.8 0 0 1-2 1.8A16.5 16.5 0 0 1 4.8 5.8a1.8 1.8 0 0 1 1.8-2z"></path>
+        </svg>
+      </a>
+    </div>
+    <ul class="footer-pre-links">
+      <li><a href="/contact/">Nous écrire</a></li>
+      <li><a href="/don/">Faire un don</a></li>
+      <li><a href="/benevolat/">Devenir bénévole</a></li>
+      <li><a href="/blog/">Blog et actualités</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer class="site-footer site-footer-compact">
+  <div class="footer-liquid" aria-hidden="true">
+    <canvas class="footer-canvas" data-footer-canvas></canvas>
+    <span class="footer-grain"></span>
+  </div>
+
+  <div class="wrap footer-shell">
+    <div class="fc-grid">
+      <div class="fc-contact">
+        <div class="footer-brand">
+          <Logo size={38} />
+          <div>
+            <strong>{site.short}</strong>
+            <span>{site.name}</span>
+          </div>
+        </div>
+        <p class="fc-kicker">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <rect x="3.5" y="5.5" width="17" height="13" rx="2"></rect>
+            <path d="m4.5 7.5 7.5 6 7.5-6"></path>
+          </svg>
+          Contact
+        </p>
+        <p class="fc-mail"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p class="fc-phone">
+          <a href="tel:+22822394691">(+228) 22 39 46 91</a>
+          <span aria-hidden="true"> · </span>
+          <a href="tel:+22890159194">(+228) 90 15 91 94</a>
+        </p>
+        <p class="fc-address">{site.addressDirectory}<br />Adresse d’annuaire, à confirmer par la LTCC.</p>
+        <p class="fc-social"><span class="fc-social-label">Réseaux sociaux</span> Facebook · LinkedIn · WhatsApp <span class="fc-social-note">(comptes officiels à confirmer par la LTCC)</span></p>
+      </div>
+
+      <nav class="fc-nav" aria-label="Liens du pied de page">
+        <div>
+          <h2>La Ligue</h2>
+          <ul>
+            <li><a href="/ressources/">Je viens d’apprendre un diagnostic</a></li>
+            <li><a href="/ressources/#proches">Je suis un proche</a></li>
+            <li><a href="/ressources/#bibliotheque">Articles, documents et études</a></li>
+            <li><a href="/activites/">Nos activités</a></li>
+            <li><a href="/credits/">Crédits photos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Confiance</h2>
+          <ul>
+            <li><a href="/politique-de-confidentialite/">Confidentialité</a></li>
+            <li><a href="/cgu/">Conditions d’utilisation</a></li>
+            <li><a href="/conformite/">Règles et conformité</a></li>
+            <li><a href="/mentions-legales/">Mentions légales</a></li>
+            <li><a href="/humans.txt">humans.txt</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="fc-legal">
+      <p class="fc-disclaimer"><strong>Avertissement médical.</strong> Les informations de ce site ne remplacent pas l’avis, le diagnostic ou le traitement d’un médecin.</p>
+      <p class="fc-copy">© {year} LTCC · Maquette de présentation · Conception : {site.agency}</p>
+      <button class="back-top-foot" type="button" data-back-top-foot>Retour en haut</button>
+    </div>
+  </div>
+
+  <p class="footer-wordmark fc-wordmark" aria-hidden="true">LTCC</p>
+</footer>
+
+<script>
+  const footer = document.querySelector<HTMLElement>(".site-footer");
+  const canvas = document.querySelector<HTMLCanvasElement>("[data-footer-canvas]");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let footerVisible = false;
+  const seen = new Map<Element, boolean>();
+
+  const vertexSource = `attribute vec2 a_pos;
+void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }`;
+
+  const fragmentSource = `precision mediump float;
+uniform vec2 u_res;
+uniform float u_time;
+
+float hash(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  float a = hash(i);
+  float b = hash(i + vec2(1.0, 0.0));
+  float c = hash(i + vec2(0.0, 1.0));
+  float d = hash(i + vec2(1.0, 1.0));
+  return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+float fbm(vec2 p) {
+  float v = 0.0;
+  float a = 0.5;
+  mat2 m = mat2(1.6, 1.2, -1.2, 1.6);
+  for (int i = 0; i < 5; i++) {
+    v += a * noise(p);
+    p = m * p;
+    a *= 0.5;
+  }
+  return v;
+}
+void main() {
+  vec2 uv = gl_FragCoord.xy / u_res;
+  vec2 p = vec2(uv.x * (u_res.x / u_res.y), uv.y) * 2.4;
+  float t = u_time * 0.035;
+
+  vec2 q = vec2(
+    fbm(p + vec2(0.0, 0.0) + t * 0.6),
+    fbm(p + vec2(5.2, 1.3) - t * 0.45)
+  );
+  vec2 r = vec2(
+    fbm(p + 3.4 * q + vec2(1.7, 9.2) + t * 0.35),
+    fbm(p + 3.4 * q + vec2(8.3, 2.8) - t * 0.3)
+  );
+  float f = fbm(p + 3.0 * r);
+
+  // Ondulations nettes : bandes resserrées le long du champ déformé.
+  float field = f * 1.15 + r.x * 0.55 + q.y * 0.25 + uv.x * 0.35 - uv.y * 0.15;
+  float wave = sin(field * 21.0 + r.y * 4.0);
+  float ribbon = smoothstep(-0.55, 0.75, wave);
+  float edge = smoothstep(0.0, 0.18, abs(wave)) ;
+  float fine = sin(field * 46.0 - q.x * 3.0) * 0.5 + 0.5;
+
+  vec3 pink = vec3(0.878, 0.416, 0.588);      // #e06a96
+  vec3 pinkSoft = vec3(0.965, 0.773, 0.839);  // #f6c5d6
+  vec3 blue = vec3(0.239, 0.557, 0.788);      // #3d8ec9
+  vec3 sky = vec3(0.906, 0.945, 0.980);       // #e7f1fa
+  vec3 light = vec3(0.985, 0.992, 1.0);
+
+  float hue = clamp(uv.x * 0.75 + f * 0.55 + r.x * 0.25 - 0.15, 0.0, 1.0);
+  vec3 base = mix(pink, blue, smoothstep(0.15, 0.62, hue));
+  base = mix(base, sky, smoothstep(0.55, 1.0, hue) * 0.85);
+
+  vec3 col = mix(base, pinkSoft, ribbon * 0.55);
+  col = mix(col, light, pow(fine, 3.0) * 0.35 * (1.0 - edge));
+  col = mix(col, mix(pinkSoft, sky, hue), (1.0 - edge) * 0.22);
+  // Zones claires lumineuses, sans descendre sous le seuil de contraste du texte marine.
+  float glow = smoothstep(0.62, 0.95, f + r.y * 0.25);
+  col = mix(col, light, glow * 0.42);
+
+  float g = hash(gl_FragCoord.xy + fract(u_time) * 0.0) - 0.5;
+  col += g * 0.035;
+
+  gl_FragColor = vec4(col, 1.0);
+}`;
+
+  type GL = WebGLRenderingContext;
+  let gl: GL | null = null;
+  let program: WebGLProgram | null = null;
+  let uRes: WebGLUniformLocation | null = null;
+  let uTime: WebGLUniformLocation | null = null;
+  let raf = 0;
+  let start = 0;
+  let elapsed = 0;
+  let running = false;
+
+  function compile(context: GL, type: number, source: string) {
+    const shader = context.createShader(type);
+    if (!shader) return null;
+    context.shaderSource(shader, source);
+    context.compileShader(shader);
+    if (!context.getShaderParameter(shader, context.COMPILE_STATUS)) return null;
+    return shader;
+  }
+
+  function setup() {
+    if (!canvas) return false;
+    const context = canvas.getContext("webgl", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "low-power" })
+      || (canvas.getContext("experimental-webgl", { alpha: false, antialias: false }) as GL | null);
+    if (!context) return false;
+    const vs = compile(context, context.VERTEX_SHADER, vertexSource);
+    const fs = compile(context, context.FRAGMENT_SHADER, fragmentSource);
+    if (!vs || !fs) return false;
+    const prog = context.createProgram();
+    if (!prog) return false;
+    context.attachShader(prog, vs);
+    context.attachShader(prog, fs);
+    context.linkProgram(prog);
+    if (!context.getProgramParameter(prog, context.LINK_STATUS)) return false;
+    context.useProgram(prog);
+    const buffer = context.createBuffer();
+    context.bindBuffer(context.ARRAY_BUFFER, buffer);
+    context.bufferData(context.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), context.STATIC_DRAW);
+    const loc = context.getAttribLocation(prog, "a_pos");
+    context.enableVertexAttribArray(loc);
+    context.vertexAttribPointer(loc, 2, context.FLOAT, false, 0, 0);
+    gl = context;
+    program = prog;
+    uRes = context.getUniformLocation(prog, "u_res");
+    uTime = context.getUniformLocation(prog, "u_time");
+    return true;
+  }
+
+  function resize() {
+    if (!gl || !canvas || !footer) return;
+    const rect = footer.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+    const scale = 0.5;
+    const w = Math.max(1, Math.round(rect.width * dpr * scale));
+    const h = Math.max(1, Math.round(rect.height * dpr * scale));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+      gl.viewport(0, 0, w, h);
+    }
+  }
+
+  function draw(time: number) {
+    if (!gl || !canvas) return;
+    gl.uniform2f(uRes, canvas.width, canvas.height);
+    gl.uniform1f(uTime, time);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  function frame(now: number) {
+    if (!running) return;
+    if (!start) start = now;
+    elapsed = (now - start) / 1000;
+    draw(elapsed + 8);
+    raf = window.requestAnimationFrame(frame);
+  }
+
+  function stop() {
+    running = false;
+    if (raf) window.cancelAnimationFrame(raf);
+    raf = 0;
+    start = 0;
+  }
+
+  function sync() {
+    if (!footer) return;
+    document.body.classList.toggle("footer-inview", footerVisible);
+    if (!gl) return;
+    const allowMotion = !reduceMotion.matches && !document.hidden && footerVisible;
+    if (allowMotion) {
+      if (!running) {
+        running = true;
+        raf = window.requestAnimationFrame(frame);
+      }
+    } else {
+      stop();
+      if (reduceMotion.matches) draw(8);
+    }
+  }
+
+  if (footer && canvas && setup()) {
+    footer.classList.add("has-webgl");
+    resize();
+    draw(8);
+    canvas.addEventListener("webglcontextlost", (event) => {
+      event.preventDefault();
+      stop();
+      gl = null;
+      footer.classList.remove("has-webgl");
+    });
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(() => {
+        resize();
+        if (!running) draw(reduceMotion.matches ? 8 : elapsed + 8);
+      }).observe(footer);
+    }
+  }
+
+  if (footer && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) seen.set(entry.target, entry.isIntersecting);
+        footerVisible = [...seen.values()].some(Boolean);
+        sync();
+      },
+      { rootMargin: "80px 0px" },
+    );
+    observer.observe(footer);
+    // La bande de contact blanche juste au-dessus compte aussi : le bouton « Retour en haut » ne doit pas la couvrir.
+    const pre = document.querySelector(".footer-pre");
+    if (pre) observer.observe(pre);
+  } else {
+    footerVisible = true;
+  }
+
+  reduceMotion.addEventListener("change", () => {
+    if (gl) draw(8);
+    sync();
+  });
+  document.addEventListener("visibilitychange", sync);
+  sync();
+</script>

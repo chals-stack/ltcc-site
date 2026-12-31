@@ -1,0 +1,66 @@
+@media print {
+  .footer-liquid,
+  .footer-canvas,
+  .footer-grain {
+    display: none !important;
+  }
+
+  .site-footer {
+    background: white !important;
+    color: #071e36 !important;
+  }
+
+  .topbar,
+  .site-header,
+  .cookie,
+  .back-top,
+  .read-progress,
+  .share-bar,
+  .slider-nav,
+  .hero-actions,
+  .burger,
+  .nav-actions,
+  form,
+  .float-card,
+  .pill,
+  .dot {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+    color: #071e36;
+    font-size: 12pt;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: #0b3a66;
+  }
+
+  .page-hero,
+  .hero,
+  .section,
+  .stats-band {
+    background: white !important;
+    color: #071e36 !important;
+    box-shadow: none !important;
+  }
+
+  .page-visual,
+  .hero-visual,
+  .mosaic,
+  .photo-card img {
+    break-inside: avoid;
+  }
+
+  .legal-shell,
+  .article-layout {
+    display: block;
+  }
+
+  .toc {
+    break-after: avoid;
+  }
+}

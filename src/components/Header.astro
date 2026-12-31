@@ -1,0 +1,72 @@
+---
+import { nav, site } from "../data/site";
+import Logo from "./Logo.astro";
+
+const path = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
+---
+<header class="site-header">
+  <div class="topbar">
+    <div class="wrap">
+      <a href="tel:+22890159194">Écoute et orientation : (+228) 90 15 91 94 <span class="sr-only">numéro à confirmer par la LTCC</span></a>
+      <span>Lomé · À confirmer par la LTCC</span>
+    </div>
+  </div>
+  <div class="wrap nav">
+    <a class="brand" href="/">
+      <span class="brand-mark"><Logo /></span>
+      <span>
+        <strong>{site.short}</strong>
+        <span>Ligue Togolaise Contre le Cancer</span>
+      </span>
+    </a>
+    <nav class="nav-links" id="menu" aria-label="Navigation principale">
+      {nav.map((item) => {
+        const href = item.href === "/" ? "/" : `${item.href}/`;
+        const current = path === href;
+        return <a href={href} aria-current={current ? "page" : undefined}>{item.label}</a>;
+      })}
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-pink" href="/don/">Faire un don</a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<script>
+  const burger = document.getElementById("burger");
+  const menu = document.getElementById("menu");
+  const focusable = () => [...(menu?.querySelectorAll<HTMLElement>("a") ?? [])];
+
+  function setOpen(open: boolean) {
+    menu?.classList.toggle("open", open);
+    burger?.setAttribute("aria-expanded", open ? "true" : "false");
+    burger?.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+    if (open) focusable()[0]?.focus();
+  }
+
+  burger?.addEventListener("click", () => {
+    setOpen(!menu?.classList.contains("open"));
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (!menu?.classList.contains("open")) return;
+    if (event.key === "Escape") {
+      setOpen(false);
+      burger?.focus();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const items = [burger, ...focusable()].filter(Boolean) as HTMLElement[];
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+</script>

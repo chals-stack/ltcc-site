@@ -1,0 +1,46 @@
+---
+---
+<div class="cookie" id="cookie" role="region" aria-labelledby="cookie-title" aria-describedby="cookie-text">
+  <div class="wrap cookie-inner">
+    <div class="cookie-copy">
+      <strong id="cookie-title">Cookies :</strong>
+      <p id="cookie-text">Aucun suivi installé, seul votre choix est mémorisé localement. <a href="/politique-de-confidentialite/#cookies">En savoir plus</a></p>
+    </div>
+    <div class="cookie-actions">
+      <button class="btn btn-primary" type="button" data-cookie="necessary">Sans mesure</button>
+      <button class="btn btn-ghost" type="button" data-cookie="all">Accepter plus tard</button>
+    </div>
+  </div>
+</div>
+<script>
+  const bannerEl = document.getElementById("cookie");
+  const setSpace = () => {
+    const visible = bannerEl && !document.documentElement.classList.contains("cookie-set");
+    const h = visible ? Math.ceil(bannerEl.getBoundingClientRect().height) : 0;
+    document.documentElement.style.setProperty("--cookie-space", h + "px");
+  };
+  setSpace();
+  window.addEventListener("resize", setSpace);
+  const KEY = "ltcc-cookie-choice";
+  const banner = document.getElementById("cookie");
+
+  function save(choice: string) {
+    localStorage.setItem(KEY, choice);
+    document.documentElement.classList.add("cookie-set");
+    document.getElementById("contenu")?.focus();
+    setSpace();
+  }
+
+  banner?.querySelectorAll("[data-cookie]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      save(btn.getAttribute("data-cookie") || "necessary");
+    });
+  });
+
+  banner?.addEventListener("keydown", (event) => {
+    if (document.documentElement.classList.contains("cookie-set")) return;
+    if (event.key === "Escape") {
+      save("necessary");
+    }
+  });
+</script>

@@ -1,0 +1,10 @@
+---
+interface Props {
+  /** Hauteur du logo en pixels (largeur calculée selon le ratio 181:267). */
+  size?: number;
+  class?: string;
+}
+const { size = 48, class: className } = Astro.props;
+const width = Math.round((size * 181) / 267);
+---
+<img class:list={["logo-img", className]} src="/logo.svg" width={width} height={size} alt="" aria-hidden="true" decoding="async" />
