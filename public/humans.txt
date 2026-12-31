@@ -1,0 +1,18 @@
+/* TEAM */
+Organisation : Ligue Togolaise Contre le Cancer
+Président présenté par la presse : Stéphan AWITY
+Site : https://ltcc-us.vercel.app
+Contact : ltcc.cancertogo@gmail.com
+Lieu : Lomé, Togo
+
+/* SITE */
+Langue : français
+Conception : Agence Créative Digitiva
+Logiciel : Astro
+Dernière mise à jour : 2026-12-29
+Normes : HTML, CSS, accessibilité
+Emblème : logo officiel de la Ligue Togolaise Contre le Cancer
+
+/* NOTE */
+Les photographies sont des images d’illustration. Elles ne montrent pas des patients de la LTCC.
+Plusieurs coordonnées restent à confirmer par la LTCC.
