@@ -1,0 +1,250 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import ExternalLink from "../components/ExternalLink.astro";
+import Helpline from "../components/Helpline.astro";
+import Picture from "../components/Picture.astro";
+import { pageSeo } from "../data/seo";
+import { resourceGroups } from "../data/resources";
+const seo = pageSeo.ressources;
+const faq = {
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Que faire juste après l’annonce d’un diagnostic ?",
+      acceptedAnswer: { "@type": "Answer", text: "Prenez le temps de respirer. Vous pouvez demander un second rendez-vous, venir accompagné si vous le souhaitez, et écrire vos questions. La LTCC écoute et oriente. Elle ne remplace pas votre médecin." },
+    },
+    {
+      "@type": "Question",
+      name: "Un proche peut-il venir à la consultation ?",
+      acceptedAnswer: { "@type": "Answer", text: "Oui, si la personne malade est d’accord. Un proche peut prendre des notes et aider à retenir l’essentiel." },
+    },
+    {
+      "@type": "Question",
+      name: "Où se faire dépister à Lomé ?",
+      acceptedAnswer: { "@type": "Answer", text: "Des lieux ont été cités pour Octobre Rose 2025. La liste à jour, les horaires et les tarifs hors campagne sont à confirmer par la LTCC." },
+    },
+    {
+      "@type": "Question",
+      name: "Une masse dans le sein signifie-t-elle un cancer ?",
+      acceptedAnswer: { "@type": "Answer", text: "Non. L’OMS rappelle qu’une masse, même indolore, justifie une consultation. La plupart des masses ne sont pas cancéreuses." },
+    },
+  ],
+};
+---
+<BaseLayout
+  title="Je viens d’apprendre un diagnostic"
+  description={seo.description}
+  image={seo.image}
+  imageAlt={seo.imageAlt}
+  crumbs={[{ href: "/", label: "Accueil" }, { label: "Ressources" }]}
+  jsonLd={faq}
+>
+  <PageHero
+    eyebrow="Ressources"
+    title="Vous venez d’apprendre un diagnostic"
+    lead="Il est normal de se sentir perdu. Vous n’avez pas à tout comprendre aujourd’hui. Voici des pas simples, à votre rythme."
+    image="/images/family-studio-800.webp"
+    imageAlt="Parents et enfant souriants, photographie d’illustration."
+    badgeTitle="Vous n’avez pas à tout porter"
+    badgeText="Des pas simples, à votre rythme."
+  />
+
+
+  <nav class="lib-nav" aria-label="Sommaire de la page Ressources">
+    <div class="wrap lib-nav-inner">
+      <span class="lib-nav-label">Sur cette page</span>
+      <ul>
+        <li><a href="#accompagnement">Après le diagnostic</a></li>
+        <li><a href="#proches">Je suis un proche</a></li>
+        <li><a href="#depistage-togo">Dépistage au Togo</a></li>
+        {resourceGroups.map((g) => <li><a href={"#" + g.id}>{g.label}</a></li>)}
+      </ul>
+    </div>
+  </nav>
+
+  <section class="section" id="accompagnement">
+    <div class="wrap cards-3 reveal">
+      <article class="step-card">
+        <Picture src="/images/hero-joy-800.webp" alt="Femme souriante, photographie d’illustration." width={800} height={1200} />
+        <div class="card-body">
+          <h2>1. Respirez</h2>
+          <p>Beaucoup de personnes n’entendent qu’une partie de l’annonce. Vous pouvez demander un second rendez-vous.</p>
+        </div>
+      </article>
+      <article class="step-card">
+        <Picture src="/images/family-together-800.webp" alt="Famille souriante, photographie d’illustration." width={800} height={1119} />
+        <div class="card-body">
+          <h2>2. Venez accompagné</h2>
+          <p>Si vous le souhaitez, un proche peut venir, prendre des notes et vous aider à retenir l’essentiel.</p>
+        </div>
+      </article>
+      <article class="step-card">
+        <Picture src="/images/friends-joy-800.webp" alt="Amies souriantes, photographie d’illustration." width={800} height={1000} />
+        <div class="card-body">
+          <h2>3. Écrivez vos questions</h2>
+          <p>Il n’y a pas de mauvaise question. Vous pouvez dire : « Je n’ai pas compris. »</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="wrap prose reveal">
+      <p class="eyebrow">Préparer la consultation</p>
+      <h2>Questions à poser au médecin</h2>
+      <p>Ces questions vous aident à préparer l’échange. Votre équipe au Togo reste seule compétente pour votre situation.</p>
+      <h3>Sur la maladie</h3>
+      <ul>
+        <li>De quel type de cancer s’agit-il ? Où est-il localisé ?</li>
+        <li>Connaît-on son étendue ? D’autres examens sont-ils nécessaires ?</li>
+        <li>Qu’est-ce que cela change pour ma vie de tous les jours, maintenant ?</li>
+      </ul>
+      <h3>Sur les traitements</h3>
+      <ul>
+        <li>Quels traitements proposez-vous, et pourquoi ?</li>
+        <li>Quels sont les avantages et les inconvénients ?</li>
+        <li>Quels effets indésirables dois-je anticiper, et comment les soulager ?</li>
+        <li>Où le traitement aura-t-il lieu, à quel rythme, et pendant combien de temps ?</li>
+        <li>Que se passe-t-il si je souhaite un délai pour réfléchir ou un autre avis ?</li>
+      </ul>
+      <h3>Sur le quotidien et le soutien</h3>
+      <ul>
+        <li>Qui dois-je appeler en cas d’effet indésirable ou d’urgence ?</li>
+        <li>Puis-je continuer à travailler, à m’occuper de mes enfants, à me déplacer ?</li>
+        <li>Quels soutiens existent : écoute, aide sociale, accompagnement des proches ?</li>
+        <li>Qu’est-ce qui est pris en charge, et qu’est-ce qui reste à ma charge ?</li>
+      </ul>
+      <p class="source-note">Repères adaptés de l’<ExternalLink href="https://www.cancer.fr/proches-aidants/le-parcours-de-soins/le-temps-du-diagnostic-et-de-l-annonce" label="Institut national du cancer, « Le temps du diagnostic et de l’annonce »" />. Une information mal comprise peut être inutilement angoissante : préparez vos questions par écrit.</p>
+    </div>
+  </section>
+
+  <section class="section" id="proches">
+    <div class="wrap">
+      <article class="moment reveal">
+        <Picture src="/images/family-bike-800.webp" alt="Famille marchant ensemble, photographie d’illustration." width={800} height={633} />
+        <div class="copy">
+          <p class="eyebrow">Je suis un proche</p>
+          <h2>Votre présence compte déjà</h2>
+          <p>Vous n’avez pas à trouver les mots justes. Être là, écouter, proposer un trajet, un repas ou un appel, peut suffire.</p>
+          <ul>
+            <li>Demandez à la personne ce dont elle a besoin, plutôt que de décider à sa place.</li>
+            <li>Respectez son rythme pour parler de la maladie.</li>
+            <li>Si elle est d’accord, accompagnez-la aux consultations.</li>
+            <li>Prenez soin de vous : l’épuisement des proches est réel.</li>
+            <li>Ne partagez pas d’informations de santé sans son accord.</li>
+          </ul>
+          <p class="source-note"><ExternalLink href="https://www.cancer.fr/proches-aidants/le-parcours-de-soins/le-temps-du-diagnostic-et-de-l-annonce" label="Institut national du cancer, proches aidants" /></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section-white" id="depistage-togo">
+    <div class="wrap reveal">
+      <p class="eyebrow">Au Togo</p>
+      <h2>Où se faire dépister</h2>
+      <p class="lead">Voici les lieux cités pour Octobre Rose 2025. Les horaires et les tarifs hors campagne ne sont pas confirmés ici.</p>
+      <div class="notice">À confirmer par la LTCC : la liste à jour des centres, les conditions hors campagne, et le parcours après un résultat anormal.</div>
+      <div class="table-wrap mt-md" tabindex="0" role="region" aria-label="Tableau">
+        <table>
+          <thead><tr><th>Lieu cité en octobre 2025</th><th>Quartier indiqué</th><th>Examen concerné</th></tr></thead>
+          <tbody>
+            <tr><td>CICL</td><td>Amadahomé</td><td>Campagne sein et col</td></tr>
+            <tr><td>Clinique ALPIA</td><td>Hanoukopé</td><td>Campagne sein et col</td></tr>
+            <tr><td>Clinique La Bonté</td><td>Agbalépédo</td><td>Campagne sein et col</td></tr>
+            <tr><td>Clinique Mawubedzro</td><td>Aflao Gakli</td><td>Campagne sein et col</td></tr>
+            <tr><td>CMC ISIS</td><td>Amadahomé</td><td>Campagne sein et col</td></tr>
+            <tr><td>Hôpital Dogta-Lafiè</td><td>Agoè</td><td>Campagne sein et col</td></tr>
+            <tr><td>Hôpital privé Autel d’Élie</td><td>Bè</td><td>Campagne sein et col</td></tr>
+            <tr><td>Hôpital privé Source de Vie</td><td>Avedji</td><td>Campagne sein et col</td></tr>
+            <tr><td>Polycliniques Wossinu et Gbogbo</td><td>Ave Maria</td><td>Col de l’utérus seulement</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source-note">Tarifs solidaires annoncés à Lomé : 12 000 F CFA pour la mammographie, avec échographie si nécessaire, et 13 000 F CFA pour le col. <ExternalLink href="https://gmatwebtv.tg/octobre-rose-2025-demarrage-des-campagnes-de-depistage-des-le-1-octobre-autogo/" label="GMAT Web TV, 1er octobre 2025" />.</p>
+      <p>Le Centre hospitalier préfectoral d’Aného n’apparaît pas dans ce communiqué. <span class="badge badge-warn">À confirmer par la LTCC</span></p>
+      <p>Pour une question personnelle, voir la page <a href="/contact/">Contact</a>. En cas de signe inquiétant, consultez sans attendre.</p>
+    </div>
+  </section>
+
+
+  <section class="section section-white lib" id="bibliotheque">
+    <div class="wrap">
+      <div class="lib-head reveal">
+        <p class="eyebrow">Bibliothèque</p>
+        <h2>Le cancer dans le monde : articles, documents, essais et études</h2>
+        <p class="lead">Une sélection de sources fiables pour aller plus loin : actualités internationales et africaines, documents de référence, registres d’essais cliniques et publications scientifiques. Chaque lien ouvre le site de la source dans un nouvel onglet.</p>
+        <ul class="lib-jump" aria-label="Rubriques de la bibliothèque">
+          {resourceGroups.map((g) => <li><a href={"#" + g.id}>{g.label}<span class="lib-count">{g.items.length}</span></a></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {resourceGroups.map((g, i) => (
+    <section class={"section lib-group " + (i % 2 === 0 ? "" : "section-white")} id={g.id} aria-labelledby={g.id + "-titre"}>
+      <div class="wrap">
+        <div class="lib-group-head reveal">
+          <p class="eyebrow">{g.label}</p>
+          <h2 id={g.id + "-titre"}>{g.title}</h2>
+          <p class="lead">{g.lead}</p>
+        </div>
+
+        {g.id === "essais-cliniques" && (
+          <div class="lib-explainer reveal">
+            <h3>Qu’est-ce qu’un essai clinique ?</h3>
+            <p>Selon l’Institut national du cancer, un essai clinique est une « étude scientifique menée avec des patients, dont l’objectif est de rechercher de meilleures modalités de prise en charge du cancer ». Il peut porter sur la prévention, le dépistage, le diagnostic, un traitement ou la qualité de vie. Ces études sont très encadrées, et seuls les patients qui l’acceptent y participent, après avoir reçu une information et signé un consentement éclairé.</p>
+            <p class="source-note"><ExternalLink href="https://www.cancer.fr/glossaire/essai-clinique" label="Institut national du cancer, glossaire « essai clinique »" /></p>
+            <p class="notice">Avant de participer à un essai clinique, ou pour savoir si un essai peut vous concerner, parlez-en à votre médecin. Lui seul peut évaluer votre situation.</p>
+          </div>
+        )}
+
+        <ul class="lib-grid reveal">
+          {g.items.map((item) => (
+            <li class="lib-card">
+              <p class="lib-meta">
+                <span class="lib-type">{item.type}</span>
+                <span class="lib-lang" lang={item.lang === "EN" ? "en" : "fr"}>{item.lang}</span>
+              </p>
+              <h3 class="lib-title">
+                <a href={item.href} target="_blank" rel="noopener noreferrer">
+                  {item.title}<span class="sr-only"> (ouvre un nouvel onglet)</span>
+                  <svg class="lib-ext" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 5h5v5"></path><path d="M10 14 19 5"></path><path d="M19 13v6H5V5h6"></path></svg>
+                </a>
+              </h3>
+              {item.note && <p class="lib-note">{item.note}</p>}
+              <p class="lib-source">
+                <span>{item.source}</span>
+                {item.date && <span class="lib-date">{item.date}</span>}
+              </p>
+              {item.doi && <p class="lib-doi">DOI : {item.doi}</p>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  <section class="section">
+    <div class="wrap">
+      <Helpline />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap cards-2 reveal">
+      <article class="card"><div class="card-body">
+        <h2>Quand consulter</h2>
+        <p>L’OMS rappelle qu’une masse dans le sein, même indolore, justifie une consultation. La plupart des masses ne sont pas cancéreuses. D’autres changements doivent aussi être montrés à un médecin.</p>
+        <p class="source-note"><ExternalLink href="https://www.who.int/fr/news-room/fact-sheets/detail/breast-cancer" label="OMS, Cancer du sein, 3 juillet 2026" /></p>
+      </div></article>
+      <article class="card"><div class="card-body">
+        <h2>Après le dépistage</h2>
+        <p>Un résultat anormal n’est pas encore un diagnostic. Il conduit souvent à d’autres examens. Demandez qui vous rappelle, et où aller ensuite.</p>
+        <p><span class="badge badge-warn">Parcours national à confirmer par la LTCC</span></p>
+      </div></article>
+    </div>
+  </section>
+</BaseLayout>

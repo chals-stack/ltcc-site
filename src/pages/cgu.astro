@@ -1,0 +1,137 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { pageSeo } from "../data/seo";
+const seo = pageSeo.cgu;
+---
+<BaseLayout
+  title="Conditions générales d’utilisation"
+  description={seo.description}
+  image={seo.image}
+  imageAlt={seo.imageAlt}
+  crumbs={[{ href: "/", label: "Accueil" }, { label: "Conditions d’utilisation" }]}
+>
+  <PageHero
+    eyebrow="Confiance"
+    title="Conditions d’utilisation"
+    lead="Ces conditions disent comment utiliser le site, ce que vous pouvez y trouver, et les limites d’un site d’information."
+    image="/images/family-together-800.webp"
+    imageAlt="Famille souriante, photographie d’illustration."
+    badgeTitle="Un cadre clair"
+    badgeText="Pour que vous sachiez à quoi vous attendre."
+  />
+
+  <section class="section">
+    <div class="wrap legal prose">
+      <p><strong>Version de présentation du 29 décembre 2026.</strong> Ces conditions sont proposées à la Ligue Togolaise Contre le Cancer. L’identité juridique de l’éditeur, le directeur de la publication et l’hébergeur définitif sont à confirmer par la LTCC. En utilisant le site, vous acceptez ces conditions. Si vous ne les acceptez pas, vous pouvez quitter le site. La consultation des pages publiques reste possible sans créer de compte.</p>
+
+      <h2>1. Objet</h2>
+      <p>Les présentes conditions régissent l’accès et l’utilisation du site de la Ligue Togolaise Contre le Cancer. Le site a pour objet d’informer le public, d’orienter les personnes touchées par le cancer et leurs proches, de présenter les activités de la Ligue, et de permettre, lorsque les services seront ouverts, une prise de contact, une proposition de bénévolat ou une intention de don.</p>
+      <p>Le site n’est pas un service de consultation médicale, ni un service d’urgence, ni une pharmacie, ni une plateforme de diagnostic. Il ne crée pas, à lui seul, de relation de soin entre vous et la Ligue.</p>
+
+      <h2>2. Éditeur et contact</h2>
+      <p>L’éditeur envisagé est la Ligue Togolaise Contre le Cancer, présidée, selon la presse, par Stéphan AWITY. Les coordonnées publiées sur la page Contact sont issues de sources publiques et restent à confirmer. L’adresse électronique relevée est ltcc.cancertogo@gmail.com.</p>
+      <p>La maquette a été préparée dans le cadre d’un travail de présentation pour l’Agence Créative Digitiva. Cette mention ne transfère pas à l’agence la responsabilité éditoriale des contenus de la Ligue.</p>
+
+      <h2>3. Accès au site</h2>
+      <p>Le site est accessible gratuitement, hors coûts de connexion facturés par votre opérateur. La Ligue s’efforce d’assurer un accès continu, sans pouvoir le garantir. Une interruption peut survenir pour maintenance, mise à jour, incident technique ou cas de force majeure.</p>
+      <p>Vous vous engagez à utiliser le site de manière loyale. Il est interdit de tenter d’accéder à une partie non publique, de perturber le fonctionnement, d’introduire un programme malveillant, de collecter des données d’autres utilisateurs, ou d’usurper l’identité de la Ligue.</p>
+      <p>Le site est conçu pour être utilisable sur ordinateur et sur téléphone. Si une page ne fonctionne pas, vous pouvez le signaler via la page Contact.</p>
+
+      <h2>4. Information médicale</h2>
+      <p>Les contenus d’information, y compris le blog, les fiches de ressources et les chiffres cités, ont une vocation pédagogique. Ils ne remplacent pas l’avis d’un médecin, un examen, un diagnostic ou un traitement. Une information générale ne peut pas tenir compte de votre histoire personnelle.</p>
+      <p>En cas de symptôme, de douleur, d’aggravation ou d’urgence, contactez un professionnel de santé ou un service d’urgence. N’attendez pas une réponse du site. La Ligue ne garantit pas un délai de réponse, surtout dans cette version de démonstration où les formulaires n’envoient rien.</p>
+      <p>Les chiffres publiés renvoient à leurs sources. Lorsqu’une estimation internationale et un chiffre communiqué par la Ligue diffèrent, le site les présente séparément. Une source peut être mise à jour après la publication d’un article. La date de l’article indique le moment où la source a été consultée ou publiée.</p>
+
+      <h2>5. Parcours proposés</h2>
+      <p>Le site propose trois portes d’entrée : « Je viens d’apprendre un diagnostic », « Je suis un proche » et « Je veux aider ». Ces parcours organisent l’information. Ils ne classent pas les personnes et ne créent aucun dossier médical.</p>
+      <p>Les listes de centres de dépistage reprennent des structures citées lors d’une campagne passée. Elles ne constituent pas une recommandation exclusive, ni une garantie de tarif, d’horaire ou de disponibilité. Avant de vous déplacer, vérifiez auprès de la structure ou de la Ligue.</p>
+
+      <h2>6. Formulaires</h2>
+      <p>Les formulaires de contact, de bénévolat et de don sont, dans cette version, des interfaces de démonstration. Leur envoi affiche un message de confirmation locale, sans transmission. Lorsque l’envoi réel sera activé, la politique de confidentialité s’appliquera pleinement.</p>
+      <p>Vous vous engagez à fournir des informations exactes vous concernant, et à ne pas usurper l’identité d’autrui. Vous ne devez pas transmettre, dans un formulaire, des données de santé concernant une autre personne sans son accord, sauf si vous agissez comme représentant légal et que la demande le nécessite.</p>
+      <p>La Ligue pourra ne pas donner suite à un message injurieux, manifestement frauduleux, ou sans rapport avec son objet. Elle pourra conserver la trace nécessaire pour se protéger d’un abus, dans le respect de la politique de confidentialité.</p>
+
+      <h2>7. Dons</h2>
+      <p>La page de don présente des montants indicatifs en francs CFA. Aucun paiement n’est réalisé. Aucun reçu fiscal ou associatif n’est émis par cette maquette. Les conditions d’un don réel — moyens de paiement, reçu, affectation, droit éventuel à un avantage — seront publiées avant l’ouverture du paiement, après confirmation par la LTCC.</p>
+      <p>Un don, lorsqu’il sera possible, sera volontaire. Il ne conditionne pas l’accès à l’information du site ni l’orientation vers un soin.</p>
+
+      <h2>8. Bénévolat</h2>
+      <p>L’envoi d’une proposition de bénévolat ne vaut pas acceptation. La Ligue pourra demander un entretien, des références, ou un engagement de confidentialité. Elle pourra refuser une candidature, notamment si la mission envisagée n’est pas disponible ou si la sécurité des personnes accompagnées le justifie.</p>
+      <p>Un bénévole n’est pas autorisé à donner un conseil médical, à promettre une aide financière, ou à parler au nom de la Ligue, sauf mandat exprès.</p>
+
+      <h2>9. Contenus et propriété intellectuelle</h2>
+      <p>La structure du site, les textes originaux, le logo proposé et la mise en page sont destinés à la LTCC. Tant que la cession ou la licence n’est pas formalisée, ils sont présentés comme une maquette. Les marques, noms et signes des partenaires cités appartiennent à leurs titulaires. Aucun logo de partenaire n’est reproduit, faute de fichiers officiels.</p>
+      <p>Les photographies proviennent de banques d’images sous licence libre, selon les crédits publiés. Elles ne peuvent pas être réutilisées en laissant croire qu’elles montrent des patients de la LTCC.</p>
+      <p>Les articles résument des sources publiques et renvoient vers elles. Les textes des institutions citées restent la propriété de ces institutions. Vous pouvez citer un article du site avec un lien, sans le présenter comme un avis médical de la Ligue.</p>
+      <p>Toute reproduction substantielle des textes originaux du site, hors exceptions légales, nécessite l’accord de la LTCC une fois ses droits confirmés.</p>
+
+      <h2>10. Liens</h2>
+      <p>Le site contient des liens vers des sources externes : OMS, CIRC, UICC, Institut national du cancer, American Cancer Society, presse togolaise, IPDCP. Ces sites ont leurs propres conditions et politiques. La Ligue n’est pas responsable de leur contenu, même si elle les cite de bonne foi.</p>
+      <p>Un lien vers le site de la LTCC est possible, à condition de ne pas laisser croire à un partenariat inexistant et de ne pas dénaturer le contenu par un encadrement trompeur.</p>
+
+      <h2>11. Responsabilité</h2>
+      <p>La Ligue s’efforce de publier des informations exactes et à jour. Elle ne peut garantir l’absence totale d’erreur, ni l’adéquation d’une information générale à votre situation. Votre décision de soin se prend avec un professionnel de santé.</p>
+      <p>La Ligue n’est pas responsable des dommages liés à une interruption du site, à un usage non conforme, ou à un contenu externe. Cette limite ne s’applique pas en cas de faute que la loi ne permet pas d’écarter, notamment en cas d’atteinte intentionnelle ou de manquement à une obligation de confidentialité.</p>
+      <p>Les témoignages marqués comme illustrations ne sont pas des déclarations de patients. Ils ne doivent pas être cités comme tels.</p>
+
+      <h2>12. Données personnelles et cookies</h2>
+      <p>Le traitement des données personnelles est décrit dans la politique de confidentialité. L’usage des cookies est décrit dans cette même politique et dans la bannière de choix. En cas de contradiction sur un point de données personnelles, la politique de confidentialité prévaut.</p>
+
+      <h2>13. Modération et contributions</h2>
+      <p>Le site ne comporte pas, dans cette version, d’espace public de commentaires. Si un tel espace est ouvert, les règles de modération publiées sur la page Règles et conformité s’appliqueront. Un contenu illicite, injurieux, ou révélant la santé d’une personne sans droit, pourra être retiré.</p>
+
+      <h2>14. Accessibilité</h2>
+      <p>Le site vise le niveau AA des règles WCAG 2.2 : contrastes, navigation au clavier, textes de remplacement, respect de la réduction des animations, et structure de titres. La déclaration d’accessibilité figure sur la page Règles et conformité. Un obstacle peut être signalé via la page Contact.</p>
+
+      <h2>15. Droit applicable</h2>
+      <p>Les présentes conditions sont régies par le droit togolais, sous réserve des règles impératives qui protégeraient un utilisateur situé dans un autre pays. En cas de différend, une solution amiable sera recherchée d’abord auprès de la Ligue. À défaut, les juridictions compétentes de Lomé pourront être saisies, sous réserve des règles de compétence applicables.</p>
+      <p>Si une clause est jugée inapplicable, les autres clauses restent en vigueur.</p>
+
+      <h2>16. Modification des conditions</h2>
+      <p>La LTCC pourra modifier ces conditions pour tenir compte d’un changement du site, de la loi ou de ses services. La date de version sera mise à jour. L’usage du site après publication de la nouvelle version vaudra acceptation, sauf disposition contraire.</p>
+
+      <h2>17. Contact</h2>
+      <p>Pour une question sur ces conditions, utilisez la page Contact. Pour une question sur vos données, indiquez « Données personnelles ». Pour une urgence médicale, n’utilisez pas le formulaire : contactez un service de santé.</p>
+      <p>Ces conditions ont été rédigées pour être lues. Si un passage n’est pas clair, vous pouvez demander une explication. La clarté fait partie du respect dû aux personnes qui traversent une période difficile.</p>
+
+      <h2>18. Utilisation loyale des informations</h2>
+      <p>Vous pouvez lire, imprimer et partager les pages du site pour votre information personnelle, ou pour aider un proche, à condition de ne pas modifier le sens des textes et de conserver la mention des sources. Vous ne pouvez pas utiliser le site pour laisser croire qu’un professionnel de santé, un centre ou un partenaire a validé un produit, un traitement ou une collecte qui n’a pas été confirmé par la LTCC.</p>
+      <p>Il est interdit d’extraire de façon massive les contenus pour entraîner un service automatisé, de republier le blog comme s’il s’agissait d’un avis médical original, ou d’utiliser le nom de la Ligue dans une campagne commerciale sans accord écrit. Une association, un média ou un établissement peut citer une page avec un lien, dans le respect du droit de citation.</p>
+      <p>Les personnes qui animent une séance de sensibilisation à partir de ces pages restent responsables de ce qu’elles disent. Elles doivent rappeler que le contenu ne remplace pas une consultation, et qu’une liste de centres datée d’une campagne passée doit être revérifiée.</p>
+
+      <h2>19. Comptes et espaces personnels</h2>
+      <p>Cette version du site ne propose pas de compte utilisateur, d’espace patient, ni de messagerie sécurisée. Si de tels services sont créés plus tard, des conditions particulières préciseront l’inscription, la confidentialité, la suspension et la fermeture. Aucun mot de passe ne doit être créé sur la base des formulaires actuels.</p>
+      <p>La Ligue ne vous demandera jamais, par un message inattendu, de communiquer un code bancaire, un mot de passe ou le dossier médical complet d’un proche. En cas de doute sur un message qui se présente comme venant de la LTCC, vérifiez auprès des coordonnées publiées sur la page Contact, une fois celles-ci confirmées.</p>
+
+      <h2>20. Contenus signalés et preuves</h2>
+      <p>Si vous constatez une erreur factuelle, un lien brisé, une information médicale qui vous paraît dangereuse, ou une atteinte à la vie privée, vous pouvez le signaler. Indiquez la page, le passage concerné et, si possible, la source qui permet de corriger. La Ligue examinera le signalement et corrigera ce qui doit l’être.</p>
+      <p>Un signalement de bonne foi ne vous expose pas à une sanction. En revanche, un signalement volontairement mensonger, destiné à nuire à une personne ou à faire retirer une information exacte, pourra être écarté. Les échanges liés à un signalement sont conservés seulement le temps nécessaire à son traitement.</p>
+
+      <h2>21. Disponibilité des services d’orientation</h2>
+      <p>L’orientation proposée par le site est générale. Elle ne garantit pas qu’une place, un tarif de campagne ou un rendez-vous soit disponible. Les campagnes de dépistage ont des dates. Hors de ces dates, les conditions d’accès peuvent changer. La page Activités et la page Ressources indiquent la source et l’année de chaque liste.</p>
+      <p>La Ligue peut orienter vers une structure de soins. Elle ne choisit pas le traitement à votre place et ne peut pas garantir le résultat d’une prise en charge. Les délais de réponse aux messages dépendront des moyens de l’équipe, qui restent à confirmer. Pendant cette période de démonstration, aucun délai ne court, puisque les messages ne sont pas transmis.</p>
+
+      <h2>22. Mineurs et représentants</h2>
+      <p>Un parent ou un tuteur peut consulter le site pour un enfant. Il doit veiller à ce que les contenus, notamment ceux qui parlent de maladie, soient expliqués avec douceur et adaptés à l’âge. Le site ne demande pas à un enfant de remplir seul un formulaire.</p>
+      <p>Lorsqu’une démarche concerne un mineur, la Ligue pourra demander la confirmation de l’autorité parentale. Cette vérification protège l’enfant. Elle ne vise pas à écarter sa parole lorsque celle-ci peut être entendue.</p>
+
+      <h2>23. Force majeure et évolution du site</h2>
+      <p>La Ligue ne pourra pas être tenue responsable d’un manquement causé par un événement extérieur, imprévisible et irrésistible, tel qu’une panne générale de réseau, une catastrophe ou une décision d’autorité. Elle s’efforcera néanmoins de rétablir l’accès dès que possible et d’indiquer, si elle le peut, un autre moyen de contact.</p>
+      <p>Le site pourra évoluer : ajout de pages, correction d’une source, ouverture d’un service réel, changement d’hébergeur. Une évolution qui modifie vos droits ou vos obligations sera signalée par une nouvelle date de version. Les pages d’information pourront être corrigées sans attendre, lorsqu’une source officielle rend une phrase inexacte.</p>
+
+      <h2>24. Langue et compréhension</h2>
+      <p>La langue du site est le français. Si une traduction est ajoutée plus tard, la version française restera la référence en cas de différence, sauf indication contraire. Les mots médicaux sont expliqués autant que possible. Lorsqu’un terme reste difficile, la bonne démarche est de le noter et de le demander à l’équipe soignante.</p>
+      <p>La Ligue reconnaît que le français n’est pas la langue première de toutes les personnes concernées au Togo. Si un service d’accueil en d’autres langues est organisé, il sera annoncé sur le site. En attendant, un proche peut aider à lire une page, à condition que la personne concernée soit d’accord.</p>
+
+      <h2>25. Preuve et conservation des conditions</h2>
+      <p>Les présentes conditions sont publiées sur cette page. Vous pouvez les enregistrer ou les imprimer. La version en ligne fait foi de ce qui est proposé aux utilisateurs, sous réserve d’une erreur matérielle qui serait corrigée. Les anciennes versions pourront être conservées par la LTCC pour répondre à une question sur une période passée.</p>
+      <p>L’absence de réaction immédiate de la Ligue face à un usage non conforme ne vaut pas renonciation à faire respecter ces conditions. De même, le fait de ne pas exiger tout de suite l’application d’une clause ne signifie pas que cette clause a disparu.</p>
+
+      <h2>26. Hiérarchie des documents</h2>
+      <p>En cas de difficulté d’interprétation, l’ordre suivant s’applique. Pour les données personnelles et les cookies, la politique de confidentialité prévaut. Pour l’information médicale, l’avertissement publié en pied de page et la page Règles et conformité prévalent sur une formulation plus générale. Pour le reste de l’usage du site, les présentes conditions s’appliquent.</p>
+      <p>Les mentions légales complètent ces conditions en identifiant l’éditeur, le directeur de la publication et l’hébergeur, dès que ces informations seront confirmées. Tant qu’elles portent la mention « à confirmer », elles ne doivent pas être présentées comme un enregistrement officiel de la Ligue.</p>
+      <p>Nous vous remercions de lire ces conditions avec attention. Elles existent pour que le site reste un lieu sûr, clair et respectueux, au moment où vous avez le plus besoin de calme.</p>
+    </div>
+  </section>
+</BaseLayout>

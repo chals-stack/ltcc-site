@@ -1,0 +1,77 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { site } from "../data/site";
+import { pageSeo } from "../data/seo";
+import Helpline from "../components/Helpline.astro";
+import ExternalLink from "../components/ExternalLink.astro";
+const seo = pageSeo.contact;
+---
+<BaseLayout
+  title="Contact"
+  description={seo.description}
+  image={seo.image}
+  imageAlt={seo.imageAlt}
+  crumbs={[{ href: "/", label: "Accueil" }, { label: "Contact" }]}
+>
+  <PageHero
+    eyebrow="Contact"
+    title="Écrire, appeler, être orienté"
+    lead="Vous pouvez nous laisser un message. Si votre situation est urgente, contactez un service de santé. La Ligue n’est pas un service d’urgence."
+    image="/images/friends-joy-800.webp"
+    imageAlt="Amies souriantes, photographie d’illustration."
+    badgeTitle="Vous pouvez écrire"
+    badgeText="Un message suffit pour commencer."
+  />
+
+  <section class="section">
+    <div class="wrap cards-2">
+      <div>
+        <article class="card"><div class="card-body">
+          <h2>Coordonnées</h2>
+          <p><strong>Adresse d’annuaire :</strong> {site.addressDirectory}<br /><span class="badge badge-warn">À confirmer par la LTCC</span></p>
+          <p><strong>Adresse publiée en 2025 :</strong> {site.addressCommunique}<br /><span class="badge badge-warn">À confirmer par la LTCC</span></p>
+          <p><strong>Téléphones d’annuaire :</strong> {site.phones.join(" · ")}<br /><span class="badge badge-warn">À confirmer par la LTCC</span></p>
+          <p><strong>Téléphones de campagne 2025 :</strong> 90 15 91 94, 90 18 23 67, 90 04 88 34</p>
+          <p><strong>E-mail :</strong> <a href={`mailto:${site.email}`}>{site.email}</a><br /><span class="badge badge-warn">À confirmer par la LTCC</span></p>
+          <p>Président présenté par la presse : {site.president}, également directeur exécutif d’Espérance et Vie Nouvelle.</p>
+        </div></article>
+        <p class="source-note">Numéros de campagne : <ExternalLink href="https://gmatwebtv.tg/octobre-rose-2025-demarrage-des-campagnes-de-depistage-des-le-1-octobre-autogo/" label="GMAT Web TV, 1er octobre 2025" />. L’adresse d’annuaire provient d’une fiche publique d’EVN.</p>
+      </div>
+      <form class="form-card" id="contact-form" data-validate autocomplete="off">
+        <h2>Nous écrire</h2>
+        <p class="notice">Démonstration : le message n’est pas envoyé. N’écrivez pas de détails médicaux sensibles.</p>
+        <div class="field">
+          <label for="c-name">Nom et prénom</label>
+          <input id="c-name" type="text" autocomplete="name" maxlength="120" required />
+        </div>
+        <div class="field">
+          <label for="c-email">E-mail</label>
+          <input id="c-email" type="email" autocomplete="email" maxlength="254" required />
+        </div>
+        <div class="field">
+          <label for="c-topic">Sujet</label>
+          <select id="c-topic">
+            <option>Je viens d’apprendre un diagnostic</option>
+            <option>Je suis un proche</option>
+            <option>Je veux aider</option>
+            <option>Question sur une activité</option>
+            <option>Demande relative à mes données</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="c-msg">Message</label>
+          <textarea id="c-msg" rows="5" maxlength="2000" required></textarea>
+        </div>
+        <label class="check"><input id="c-privacy" type="checkbox" required /><span>J’ai lu la <a href="/politique-de-confidentialite/">politique de confidentialité</a> et j’accepte que mon message soit traité pour me répondre.</span></label>
+        <button class="btn btn-primary" type="submit">Envoyer</button>
+        <p id="c-status" class="notice notice-ok" hidden role="status" data-form-status>Merci. Dans cette maquette, le message n’a pas été transmis.</p>
+      </form>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <Helpline />
+    </div>
+  </section>
+</BaseLayout>

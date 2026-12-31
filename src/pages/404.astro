@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import Helpline from "../components/Helpline.astro";
+import { pageSeo } from "../data/seo";
+const seo = pageSeo.notFound;
+---
+<BaseLayout title="Page introuvable" description={seo.description} image={seo.image} imageAlt={seo.imageAlt} noindex>
+  <PageHero
+    eyebrow="Page introuvable"
+    title="Cette page n’est pas ici"
+    lead="Le lien est peut-être ancien. Vous pouvez revenir à l’accueil, ou ouvrir le guide si vous cherchez un premier repère."
+    image="/images/family-together-800.webp"
+    imageAlt="Famille souriante en tenue traditionnelle, photographie d’illustration. Ce ne sont pas des patients de la LTCC."
+  >
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/">Retour à l’accueil</a>
+      <a class="btn btn-ghost" href="/ressources/">Ouvrir le guide</a>
+      <a class="btn btn-ghost" href="/blog/">Voir le blog</a>
+    </div>
+  </PageHero>
+  <section class="section">
+    <div class="wrap">
+      <Helpline />
+    </div>
+  </section>
+</BaseLayout>

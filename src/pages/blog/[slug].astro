@@ -1,0 +1,157 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ExternalLink from "../../components/ExternalLink.astro";
+import ShareBar from "../../components/ShareBar.astro";
+import Photo from "../../components/Photo.astro";
+import { articles } from "../../data/articles";
+import { articleSeo } from "../../data/seo";
+
+export function getStaticPaths() {
+  return articles.map((article) => ({ params: { slug: article.slug }, props: { article } }));
+}
+
+const { article } = Astro.props;
+const related = articles.filter((item) => item.slug !== article.slug && item.category === article.category).slice(0, 3);
+const fallback = articles.filter((item) => item.slug !== article.slug).slice(0, 3);
+const more = related.length > 0 ? related : fallback;
+const description = articleSeo[article.slug] ?? article.excerpt;
+const path = `/blog/${article.slug}/`;
+
+function citesFor(index: number) {
+  return article.sources
+    .map((_, sourceIndex) => sourceIndex)
+    .filter((sourceIndex) => Math.min(sourceIndex, article.body.length - 1) === index)
+    .map((sourceIndex) => sourceIndex + 1);
+}
+
+function tocLabel(paragraph: string) {
+  const sentence = paragraph.split(/(?<=[.!?])\s/)[0] ?? paragraph;
+  return sentence.length > 78 ? `${sentence.slice(0, 75).trim()}…` : sentence;
+}
+
+const jsonLd = {
+  "@type": "BlogPosting",
+  headline: article.title,
+  description,
+  image: `https://ltcc-us.vercel.app/og/article-${article.slug}.png`,
+  datePublished: article.date,
+  dateModified: article.date,
+  inLanguage: "fr",
+  author: { "@type": "Organization", name: "Ligue Togolaise Contre le Cancer" },
+  publisher: { "@id": "https://ltcc-us.vercel.app/#organization" },
+  mainEntityOfPage: `https://ltcc-us.vercel.app${path}`,
+  citation: article.sources.map((source) => source.url),
+};
+const crumbsLd = {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://ltcc-us.vercel.app/" },
+    { "@type": "ListItem", position: 2, name: "Blog", item: "https://ltcc-us.vercel.app/blog/" },
+    { "@type": "ListItem", position: 3, name: article.title, item: `https://ltcc-us.vercel.app${path}` },
+  ],
+};
+---
+<BaseLayout
+  title={article.title}
+  description={description}
+  image={`/og/article-${article.slug}.png`}
+  imageAlt={`${article.imageAlt} Visuel de partage de l’article.`}
+  type="article"
+  published={article.date}
+  modified={article.date}
+  progress
+  crumbs={[
+    { href: "/", label: "Accueil" },
+    { href: "/blog/", label: "Blog" },
+    { label: article.title },
+  ]}
+  jsonLd={[jsonLd, crumbsLd]}
+>
+  <article>
+    <section class="page-hero">
+      <div class="wrap page-hero-grid">
+        <div class="page-hero-copy">
+          <p class="eyebrow">{article.category}</p>
+          <h1>{article.title}</h1>
+          <p class="article-meta"><time datetime={article.date}>{article.dateLabel}</time> · {article.minutes} min de lecture</p>
+          <p class="lead">{article.excerpt}</p>
+        </div>
+        <div class="page-media">
+          <Photo class="page-photo" src={article.image} alt={article.imageAlt} width="800" height="640" loading="eager" credit />
+          <p class="page-media-note"><strong>Lire sans se presser</strong> — Cet article informe. Il ne pose pas de diagnostic.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section section-tight-top">
+      <div class="wrap article-layout">
+        <div class="article-aside">
+          <nav class="article-toc" aria-label="Sommaire">
+          <h2>Sommaire</h2>
+          <ol class="toc">
+            {article.body.map((paragraph, index) => (
+              <li><a href={`#partie-${index + 1}`}>{tocLabel(paragraph)}</a></li>
+            ))}
+            <li><a href="#references-title">Références</a></li>
+            <li><a href="/ressources/">Guide après un diagnostic</a></li>
+          </ol>
+          </nav>
+          <div class="article-sources">
+          <h2>Sources</h2>
+          <ul>
+            {article.sources.map((source) => (
+              <li><ExternalLink href={source.url} label={source.label} /></li>
+            ))}
+          </ul>
+          <p class="source-note">Les chiffres renvoient à ces publications.</p>
+          </div>
+        </div>
+        <div class="prose">
+          <ShareBar title={article.title} path={path} />
+          <blockquote class="pullquote">{article.excerpt}</blockquote>
+          {article.body.map((paragraph, index) => (
+            <p id={`partie-${index + 1}`}>
+              {paragraph}
+              {citesFor(index).map((num) => (
+                <a class="cite" id={`cite-${num}`} href={`#ref-${num}`} aria-label={`Référence ${num}`}>{num}</a>
+              ))}
+            </p>
+          ))}
+          {article.slug === "questions-apres-lannonce" && (
+            <p><a href="/ressources/">Ouvrir la liste de questions du guide</a></p>
+          )}
+          <p class="notice">Cet article aide à comprendre. Il ne remplace pas l’avis d’un médecin.</p>
+          <section class="references" aria-labelledby="references-title">
+            <h2 id="references-title">Références</h2>
+            <ol>
+              {article.sources.map((source, index) => (
+                <li id={`ref-${index + 1}`}>
+                  <ExternalLink href={source.url} label={source.label} />
+                  <a href={`#cite-${index + 1}`}>Retour au texte</a>
+                </li>
+              ))}
+            </ol>
+          </section>
+          <p><a href="/blog/">Retour au blog</a></p>
+        </div>
+      </div>
+    </section>
+  </article>
+  <section class="section section-white">
+    <div class="wrap">
+      <h2>À lire aussi</h2>
+      <div class="cards-3">
+        {more.map((item) => (
+          <article class="card">
+            <a href={`/blog/${item.slug}/`}>
+              <Photo src={item.image} alt={item.imageAlt} width="640" height="420" />
+            </a>
+            <div class="card-body">
+              <h3><a href={`/blog/${item.slug}/`}>{item.title}</a></h3>
+              <p>{item.excerpt}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

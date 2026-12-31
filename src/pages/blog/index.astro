@@ -1,0 +1,118 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import Picture from "../../components/Picture.astro";
+import { articles, categories } from "../../data/articles";
+import { pageSeo } from "../../data/seo";
+const seo = pageSeo.blog;
+
+const sorted = [...articles].sort((a, b) => b.date.localeCompare(a.date));
+const featured = sorted.find((article) => article.slug === "questions-apres-lannonce") ?? sorted[0];
+const rest = sorted.filter((article) => article.slug !== featured.slug);
+---
+<BaseLayout
+  title="Blog et actualités"
+  description={seo.description}
+  image={seo.image}
+  imageAlt={seo.imageAlt}
+  crumbs={[{ href: "/", label: "Accueil" }, { label: "Blog" }]}
+>
+  <PageHero
+    eyebrow="Blog"
+    title="Des repères clairs, pour avancer"
+    lead="Des articles pour comprendre, poser vos questions et garder espoir. Ils informent. Ils ne posent pas de diagnostic."
+    image="/images/women-together-800.webp"
+    imageAlt="Femmes souriantes ensemble, photographie d’illustration."
+    variant="collage"
+    imageSecondary="/images/family-studio-800.webp"
+    imageSecondaryAlt="Parents et enfant souriants, photographie d’illustration."
+    badgeTitle="Des mots pour avancer"
+    badgeText="Lire, comprendre, puis poser vos questions."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <a class="feature reveal" href={`/blog/${featured.slug}/`} data-feature data-title={`${featured.title} ${featured.excerpt} ${featured.category}`.toLowerCase()} data-category={featured.category}>
+        <Picture src={featured.image} alt={featured.imageAlt} width={800} height={520} loading="eager" />
+        <div class="copy">
+          <p class="article-meta"><span class="badge badge-blue">{featured.category}</span> {featured.dateLabel} · {featured.minutes} min</p>
+          <h2>{featured.title}</h2>
+          <p>{featured.excerpt}</p>
+          <span class="go">Lire l’article</span>
+        </div>
+      </a>
+
+      <div class="filters">
+        <label class="sr-only" for="search">Rechercher un article</label>
+        <input id="search" type="search" autocomplete="off" maxlength="80" placeholder="Rechercher un article" />
+        <button class="chip" type="button" data-category="all" aria-pressed="true">Tous</button>
+        {categories.map((category) => (
+          <button class="chip" type="button" data-category={category} aria-pressed="false">{category}</button>
+        ))}
+      </div>
+      <p id="count" class="article-meta">{sorted.length} articles</p>
+      <div class="cards-3" id="article-list">
+        {rest.map((article) => (
+          <article class="card" data-title={`${article.title} ${article.excerpt} ${article.category}`.toLowerCase()} data-category={article.category}>
+            <a href={`/blog/${article.slug}/`}>
+              <Picture src={article.image} alt={article.imageAlt} width={640} height={420} />
+            </a>
+            <div class="card-body">
+              <p class="article-meta"><span class="badge badge-blue">{article.category}</span> {article.dateLabel} · {article.minutes} min</p>
+              <h2><a href={`/blog/${article.slug}/`}>{article.title}</a></h2>
+              <p>{article.excerpt}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p id="empty" hidden>Aucun article ne correspond à votre recherche.</p>
+      <p class="source-note">Chaque article indique sa date et les sources utilisées.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const search = document.getElementById("search") as HTMLInputElement | null;
+  const cards = [...document.querySelectorAll<HTMLElement>("#article-list .card")];
+  const feature = document.querySelector<HTMLElement>("[data-feature]");
+  const chips = [...document.querySelectorAll<HTMLButtonElement>(".chip")];
+  const empty = document.getElementById("empty");
+  const count = document.getElementById("count");
+  let category = "all";
+
+  function matches(el: HTMLElement, q: string) {
+    const matchCategory = category === "all" || el.dataset.category === category;
+    const matchQuery = !q || (el.dataset.title || "").includes(q);
+    return matchCategory && matchQuery;
+  }
+
+  function apply() {
+    const q = (search?.value || "").trim().toLowerCase();
+    let visible = 0;
+    if (feature) {
+      const show = matches(feature, q);
+      feature.hidden = !show;
+      if (show) visible += 1;
+    }
+    cards.forEach((card) => {
+      const show = matches(card, q);
+      card.hidden = !show;
+      if (show) visible += 1;
+    });
+    if (empty) empty.hidden = visible !== 0;
+    if (count) count.textContent = `${visible} article${visible > 1 ? "s" : ""}`;
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const initial = params.get("q");
+  if (search && initial) search.value = initial;
+  apply();
+  search?.addEventListener("input", apply);
+  chips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      category = chip.dataset.category || "all";
+      chips.forEach((item) => item.setAttribute("aria-pressed", item === chip ? "true" : "false"));
+      apply();
+    });
+  });
+</script>

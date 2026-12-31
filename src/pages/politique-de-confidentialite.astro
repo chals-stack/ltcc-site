@@ -1,0 +1,171 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import ExternalLink from "../components/ExternalLink.astro";
+import { pageSeo } from "../data/seo";
+const seo = pageSeo.privacy;
+---
+<BaseLayout
+  title="Politique de confidentialité"
+  description={seo.description}
+  image={seo.image}
+  imageAlt={seo.imageAlt}
+  crumbs={[{ href: "/", label: "Accueil" }, { label: "Confidentialité" }]}
+>
+  <PageHero
+    eyebrow="Confiance"
+    title="Politique de confidentialité"
+    lead="Vous devez pouvoir demander de l’aide sans craindre que votre histoire circule. Cette page dit, cas par cas, comment vos données sont protégées."
+    image="/images/hero-care-800.webp"
+    imageAlt="Deux femmes sourient en s’enlaçant, photographie d’illustration."
+    badgeTitle="Votre histoire reste la vôtre"
+    badgeText="Demander de l’aide ne doit pas vous exposer."
+  />
+
+  <section class="section">
+    <div class="wrap legal-shell">
+      <nav class="toc legal" aria-label="Sommaire">
+        <strong>Sommaire</strong>
+        <ol>
+          <li><a href="#responsable">Qui est responsable</a></li>
+          <li><a href="#cadre">Le cadre juridique</a></li>
+          <li><a href="#principes">Les principes</a></li>
+          <li><a href="#sante">Données de santé et secret</a></li>
+          <li><a href="#contact">Formulaire de contact</a></li>
+          <li><a href="#benevoles">Bénévoles</a></li>
+          <li><a href="#dons">Donateurs</a></li>
+          <li><a href="#patients">Patients et proches</a></li>
+          <li><a href="#newsletter">Lettre d’information</a></li>
+          <li><a href="#cookies">Cookies et mesure d’audience</a></li>
+          <li><a href="#photos">Photos et témoignages</a></li>
+          <li><a href="#mineurs">Mineurs</a></li>
+          <li><a href="#durees">Durées de conservation</a></li>
+          <li><a href="#securite">Sécurité</a></li>
+          <li><a href="#transferts">Transferts</a></li>
+          <li><a href="#droits">Vos droits</a></li>
+          <li><a href="#violation">Violation de données</a></li>
+          <li><a href="#ipdcp">Réclamation auprès de l’IPDCP</a></li>
+        </ol>
+      </nav>
+    <div class="legal prose">
+      <p><strong>Version de présentation du 29 décembre 2026.</strong> Ce texte est une proposition destinée à la Ligue Togolaise Contre le Cancer. L’identité juridique exacte du responsable de traitement, le numéro de récépissé et la désignation d’un correspondant à la protection des données sont <strong>à confirmer par la LTCC</strong>. Tant que ces éléments ne sont pas confirmés, cette politique décrit les engagements que le site s’engage à respecter dès sa mise en service réelle.</p>
+      <p>Dans cette maquette, les formulaires n’envoient aucune donnée. Aucun paiement n’est traité. Aucun outil de mesure d’audience n’est activé sans votre choix.</p>
+
+
+      <h2 id="responsable">1. Qui est responsable du traitement</h2>
+      <p>Le responsable de traitement envisagé est la Ligue Togolaise Contre le Cancer, association engagée dans la lutte contre le cancer au Togo, dont la présidence est assurée, selon la presse, par Stéphan AWITY. L’adresse, le statut juridique et le numéro de déclaration sont à confirmer par la LTCC.</p>
+      <p>Deux adresses circulent dans des sources publiques et doivent être départagées par la Ligue : Atikoumé, 06 BP 7604, Lomé, mentionnée dans un annuaire pour EVN, et 89 rue, Bè Klikamé, immeuble n° 60, Lomé, mentionnée dans un communiqué relayé en octobre 2025. L’adresse électronique publique relevée est ltcc.cancertogo@gmail.com. Elle est également à confirmer.</p>
+      <p>Pour toute question relative à vos données, vous pourrez écrire à cette adresse, en indiquant « Données personnelles » dans l’objet. Si un correspondant à la protection des données est désigné, son nom et ses coordonnées seront ajoutés ici. Les articles 75 à 78 de la loi n° 2019-014 organisent le statut, la mission, la désignation et la révocation de ce correspondant. Sa désignation, lorsqu’elle a lieu, est notifiée à l’Instance de protection des données à caractère personnel.</p>
+      <p>La conception de cette maquette a été préparée pour l’Agence Créative Digitiva. L’agence n’est pas, dans cette version, responsable des traitements de la Ligue. Si elle héberge ou maintient le site plus tard, un contrat de sous-traitance devra être conclu conformément à l’article 20 de la loi.</p>
+
+      <h2 id="cadre">2. Le cadre juridique</h2>
+      <p>Au Togo, la protection des données à caractère personnel est régie par la loi n° 2019-014 du 29 octobre 2019. Son article premier lui donne pour objet de réglementer la collecte, le traitement, la transmission, le stockage, l’usage et la protection de ces données, et de garantir que tout traitement ne porte pas atteinte aux libertés et aux droits fondamentaux.</p>
+      <p>L’article 4 définit la donnée à caractère personnel comme toute information relative à une personne physique identifiée ou identifiable, directement ou indirectement. Le consentement y est défini comme une manifestation de volonté expresse, non équivoque, libre, spécifique et informée, par laquelle la personne concernée, ou son représentant légal, judiciaire ou conventionnel, accepte le traitement.</p>
+      <p>L’autorité de contrôle est l’Instance de protection des données à caractère personnel, l’IPDCP, créée par l’article 55. Elle est une autorité administrative indépendante. Ses coordonnées publiques sont : Agoè 2 Lions, Lomé ; contact@ipdcp.tg ; (+228) 22 25 13 34 et (+228) 70 36 33 33 ; site <ExternalLink href="https://ipdcp.tg" label="ipdcp.tg" />.</p>
+      <p>Les traitements sont soumis, selon les cas, à déclaration ou à autorisation auprès de l’IPDCP. L’article 6 prévoit le régime de la déclaration. Les données de santé relèvent d’un régime strict. Avant la mise en ligne réelle des formulaires, la LTCC devra accomplir les formalités préalables applicables. Le non-respect de ces formalités est sanctionné par l’article 79.</p>
+      <p>Pour les visiteurs situés dans l’Union européenne ou l’Espace économique européen, le site s’inspire aussi des principes du règlement général sur la protection des données, le RGPD : licéité, loyauté, transparence, limitation des finalités, minimisation, exactitude, limitation de la conservation, intégrité, confidentialité et responsabilité. Cette référence est un engagement de bonne pratique. Elle ne signifie pas que le RGPD se substitue à la loi togolaise lorsque celle-ci s’applique.</p>
+
+      <h2 id="principes">3. Les principes que nous appliquons</h2>
+      <p>L’article 14 pose le principe du consentement et de la légitimité. Un traitement est légitime si la personne concernée donne son consentement. La loi prévoit aussi des dérogations, notamment l’obligation légale, la mission d’intérêt public, l’exécution d’un contrat, ou la sauvegarde d’intérêts vitaux.</p>
+      <p>L’article 15 exige une collecte et un traitement licites, loyaux et non frauduleux. L’article 16 exige des finalités déterminées, explicites et légitimes, des données adéquates, pertinentes et non excessives, et une conservation limitée à la durée nécessaire. L’article 17 exige l’exactitude et la mise à jour. L’article 18 impose la transparence. L’article 19 impose la confidentialité et la sécurité, en renvoyant aux articles 51 et 52.</p>
+      <p>Concrètement, le site ne demande que les informations utiles à la demande formulée. Un formulaire de contact n’a pas besoin de votre diagnostic. Un formulaire de don n’a pas besoin de votre dossier médical. Un témoignage n’est publié que si vous le décidez, par écrit, après avoir pu relire le texte.</p>
+      <p>Nous ne vendons pas vos données. Nous ne les utilisons pas pour de la prospection commerciale sans vous en informer et sans vous offrir le droit de vous y opposer, conformément à l’article 45.</p>
+
+      <h2 id="sante">4. Données de santé, données sensibles et secret</h2>
+      <p>L’article 21 interdit en principe la collecte et le traitement des données qui révèlent notamment l’état de santé de la personne, ainsi que les données génétiques. L’article 22 prévoit des exceptions, dont le consentement écrit de la personne concernée, les données qu’elle a manifestement rendues publiques, et la sauvegarde d’intérêts vitaux lorsqu’elle ne peut pas consentir.</p>
+      <p>L’article 24 encadre spécialement le traitement des données à des fins de santé. Il n’est légal que dans les cas qu’il énumère, notamment le consentement, la sauvegarde d’intérêts vitaux, une finalité fixée par la loi, la protection de la santé publique y compris le dépistage, ou les soins, sous la surveillance d’un professionnel de santé soumis au secret. La suite de l’article précise les conditions de ce traitement. La LTCC n’est pas un établissement de soins. Elle ne doit donc collecter une donnée de santé que si cela est nécessaire à une mission d’accompagnement clairement expliquée, et avec les garanties de la loi.</p>
+      <p>Le secret médical appartient d’abord à la relation entre le patient et les professionnels de santé. La Ligue s’engage, pour sa part, à un devoir de confidentialité. Toute personne — salariée, bénévole ou prestataire — amenée à connaître une information relative à la santé d’une personne signe un engagement écrit de confidentialité, conformément à l’esprit de l’article 51. Cet article exige que le traitement soit confidentiel, effectué par des personnes présentant des garanties de connaissances et d’intégrité, et qu’un engagement écrit soit signé.</p>
+      <p>Une information de santé ne doit pas être discutée dans un lieu public, recopiée dans un message non sécurisé, ni transmise à un proche sans l’accord de la personne concernée, sauf urgence vitale ou obligation légale. Si un proche écrit à la place d’un patient, la Ligue ne lui communique pas d’information de santé sans vérifier que le patient l’a autorisé, sauf si la loi l’impose autrement.</p>
+      <p>L’article 42 organise le droit d’accès du patient : il est exercé par le patient lui-même ou par l’intermédiaire d’un médecin qu’il désigne. En cas de décès, le conjoint et les enfants, ou, s’il s’agit d’un mineur, ses père, mère ou tuteur, ainsi que tout autre ayant droit et toute personne justifiant d’une possession d’état munie d’une autorisation du juge, peuvent exercer ce droit par l’intermédiaire d’un médecin désigné par écrit. Si la LTCC détient un jour des informations de cette nature, elle appliquera cette voie avec prudence.</p>
+
+      <h2 id="contact">5. Formulaire de contact</h2>
+      <p>Lorsque le formulaire sera réellement branché, il collectera le nom, l’adresse électronique, le sujet choisi et le message. Le téléphone pourra être demandé s’il est utile pour vous répondre. La base envisagée est votre demande elle-même : vous sollicitez une réponse, et le traitement est nécessaire pour y donner suite.</p>
+      <p>Nous vous demandons de ne pas écrire de détails médicaux dans le premier message. Si vous le faites malgré tout, ces éléments seront traités comme des données sensibles, limités aux personnes chargées de vous répondre, et ne seront pas utilisés pour une autre finalité. Vous pouvez aussi appeler, sans laisser de trace écrite, lorsque ce canal sera confirmé.</p>
+      <p>Les destinataires sont les personnes habilitées de la LTCC. Un prestataire technique d’hébergement ou de messagerie pourra y avoir accès uniquement pour faire fonctionner le service, dans le cadre d’un contrat. Les messages seront conservés le temps de traiter la demande, puis archivés pendant une durée limitée si un suivi est nécessaire, avant suppression ou anonymisation. Une durée indicative de trois ans après le dernier échange pourra être retenue pour les demandes ordinaires, sauf obligation contraire. Cette durée est à confirmer par la LTCC.</p>
+      <p>Le caractère obligatoire des champs sera indiqué. Sans nom, adresse électronique et message, nous ne pourrons pas répondre. Vous pouvez exercer vos droits à tout moment.</p>
+
+      <h2 id="benevoles">6. Bénévoles</h2>
+      <p>Une proposition de bénévolat peut contenir l’identité, les coordonnées, les disponibilités, les compétences et, parfois, des informations sur une expérience personnelle du cancer. Cette dernière catégorie est une donnée de santé. Elle ne sera demandée que si elle est utile à la mission, et seulement avec un consentement écrit distinct.</p>
+      <p>Les finalités sont : étudier la proposition, organiser un entretien, préparer une mission, assurer la sécurité des personnes accompagnées, et tenir la liste des bénévoles actifs. Les données ne servent pas à constituer un fichier de patients.</p>
+      <p>Avant toute mission au contact de personnes malades, le bénévole reçoit une information sur la confidentialité et signe un engagement. Il n’accède qu’aux informations nécessaires à sa mission. Il ne photographie personne sans accord. Il ne publie aucun récit reconnaissable.</p>
+      <p>Les dossiers des bénévoles non retenus sont supprimés dans un délai court, par exemple six mois, sauf demande contraire de leur part. Les dossiers des bénévoles actifs sont conservés pendant la durée de l’engagement, puis archivés pour une durée limitée liée à la preuve de l’engagement et à d’éventuelles obligations. Ces durées sont à confirmer.</p>
+      <p>Un bénévole peut demander à ne plus être contacté, à corriger ses informations, ou à mettre fin à son engagement. La fin de l’engagement n’efface pas immédiatement les éléments nécessaires pour documenter les missions déjà réalisées, mais ces éléments restent confidentiels.</p>
+
+      <h2 id="dons">7. Donateurs</h2>
+      <p>Dans la maquette actuelle, aucun don n’est encaissé et aucune donnée bancaire n’est demandée. Lorsque le don réel sera ouvert, les données pourront comprendre l’identité, les coordonnées, le montant, la date, le moyen de paiement et, si la loi ou la gestion associative l’exige, les éléments nécessaires à un reçu.</p>
+      <p>Les données de paiement seront traitées par un prestataire de paiement. La LTCC ne conservera pas le numéro complet d’une carte. Le prestataire agira comme sous-traitant ou comme responsable distinct, selon le service choisi. Son identité sera indiquée avant tout paiement.</p>
+      <p>Les finalités sont : traiter le don, remercier le donateur s’il le souhaite, tenir la comptabilité, répondre à une obligation légale, et, seulement avec un accord séparé, envoyer des nouvelles de la Ligue. Le refus de recevoir des nouvelles n’empêche pas de donner.</p>
+      <p>Les pièces comptables sont conservées pendant la durée exigée par les règles applicables aux associations et à la comptabilité. Cette durée exacte est à confirmer avec le conseil de la LTCC. Les données utilisées seulement pour la relation avec le donateur sont conservées moins longtemps.</p>
+      <p>Un don ne donne aucun droit d’accès aux dossiers des personnes aidées. Un donateur ne reçoit pas la liste des bénéficiaires.</p>
+
+      <h2 id="patients">8. Patients et proches qui partagent des informations de santé</h2>
+      <p>Une personne peut choisir de confier à la Ligue des informations sur sa maladie, ses traitements, ses difficultés sociales ou la situation d’un proche. Ce partage est volontaire. Il doit être précédé d’une information claire : pourquoi l’information est demandée, qui la verra, combien de temps elle sera gardée, et comment la retirer.</p>
+      <p>Lorsque la donnée révèle l’état de santé, le consentement écrit est la voie normale, conformément aux articles 21, 22 et 24. Le consentement peut être retiré. Le retrait ne remet pas en cause ce qui a déjà été fait licitement, mais il arrête les usages fondés uniquement sur ce consentement.</p>
+      <p>Un proche peut demander conseil pour lui-même. Il ne peut pas, par ce seul fait, ouvrir un dossier au nom du patient ni obtenir des informations sur le patient. Si le patient est hors d’état de consentir et qu’un intérêt vital est en jeu, la Ligue limite son action à l’orientation vers les secours et les soignants.</p>
+      <p>Les informations d’accompagnement sont séparées, autant que possible, des contenus publics du site. Elles ne sont pas utilisées pour le blog, les réseaux ou une campagne, sauf consentement spécifique pour un témoignage.</p>
+      <p>Si la Ligue oriente une personne vers un centre de soins, elle ne transmet que les informations nécessaires à cette orientation, et seulement avec l’accord de la personne, sauf urgence. Le centre de soins devient alors responsable de son propre dossier médical.</p>
+
+      <h2 id="newsletter">9. Lettre d’information</h2>
+      <p>Aucune lettre d’information n’est envoyée dans cette maquette. Si elle est créée, l’inscription reposera sur un consentement libre, distinct des autres cases. Le formulaire indiquera la fréquence envisagée et le moyen de se désinscrire.</p>
+      <p>L’adresse électronique sera utilisée uniquement pour cet envoi. Elle ne sera pas cédée. Chaque message contiendra un lien de désinscription. Une preuve du consentement sera conservée pendant la durée de l’inscription, puis pendant une durée limitée utile à la preuve, avant suppression.</p>
+      <p>L’article 45 reconnaît le droit de s’opposer à l’utilisation des données à des fins de prospection. La désinscription sera gratuite et simple.</p>
+
+      <h2 id="cookies">10. Cookies et mesure d’audience</h2>
+      <p>Un cookie est un petit fichier enregistré sur votre appareil. Ce site utilise d’abord un stockage local nécessaire pour mémoriser votre choix concernant les cookies. Ce choix n’est pas une donnée de santé.</p>
+      <p>La bannière vous propose de continuer sans mesure d’audience, ou d’accepter une mesure future. Dans cette prévisualisation, aucun outil de statistiques n’est chargé, même après acceptation. Le choix est seulement mémorisé dans votre navigateur. Vous pouvez l’effacer pour revoir la bannière.</p>
+      <p>Si une mesure d’audience est activée plus tard, elle devra être limitée : pages consultées, type d’appareil, provenance générale, sans chercher à identifier une personne malade. La durée de vie des cookies de mesure sera indiquée ici avant activation. Les cookies non nécessaires ne seront déposés qu’après acceptation.</p>
+      <p>L’article 36 de la loi prévoit une information des utilisateurs des réseaux de communication électronique. La bannière et cette section répondent à cette exigence de transparence.</p>
+
+      <h2 id="photos">11. Photos et témoignages</h2>
+      <p>Les photographies actuellement publiées sont des images libres, issues de banques d’images. Elles ne représentent pas des patients, des bénévoles ou des salariés de la LTCC. Les personnes photographiées n’ont pas de lien avec un diagnostic. Les crédits figurent sur la page Crédits photos.</p>
+      <p>Si la Ligue souhaite publier plus tard la photo ou le témoignage d’une personne accompagnée, elle demandera un consentement écrit, spécifique, après information sur le support, la durée, le territoire et le droit de retrait. Une photo d’événement collectif ne sera publiée que si les personnes reconnaissables ont été informées et ont pu s’y opposer, ou ont consenti lorsque leur image est mise en avant.</p>
+      <p>Un témoignage peut être anonymisé. L’anonymisation doit être réelle : pas de prénom rare, pas de lieu précis, pas de détail médical permettant de reconnaître la personne dans son entourage. La personne peut relire le texte avant publication et demander son retrait. Le retrait d’un site ne garantit pas l’effacement des copies déjà partagées par des tiers, mais la Ligue cessera elle-même la diffusion et demandera, lorsque c’est possible, le retrait des copies qu’elle a autorisées.</p>
+      <p>L’article 47 prévoit que, lorsque des données ont été rendues publiques, le responsable prend des mesures raisonnables pour informer les tiers d’une demande d’effacement des liens, copies ou reproductions. L’article 48 demande des mécanismes assurant l’effectivité du droit à l’effacement.</p>
+
+      <h2 id="mineurs">12. Mineurs</h2>
+      <p>Le site s’adresse d’abord aux adultes. Un mineur peut être concerné par le cancer, comme patient ou comme proche. Dans ce cas, les informations sont traitées avec une prudence renforcée.</p>
+      <p>La collecte de données auprès d’un mineur, ou la publication de son image ou de son témoignage, nécessite l’accord du titulaire de l’autorité parentale ou du tuteur, et, lorsque l’enfant est capable de discernement, son propre accord. Un enfant n’est pas photographié dans un service de soins pour les besoins du site sans ces accords.</p>
+      <p>Les formulaires de la maquette ne sont pas destinés à être remplis par un enfant seul. Si un message semble provenir d’un mineur en détresse, la priorité est de l’orienter vers un adulte de confiance et vers les services compétents, sans exposer sa situation.</p>
+      <p>L’article 42 mentionne expressément, pour le droit d’accès après décès, le cas du mineur et le rôle des père, mère ou tuteur. Cette règle rappelle que les représentants légaux ont une place particulière, sans effacer le respect dû à la parole de l’enfant.</p>
+
+      <h2 id="durees">13. Durées de conservation</h2>
+      <p>L’article 16 limite la conservation à la durée nécessaire aux finalités. L’article 53 rappelle que les données ne peuvent être conservées au-delà de cette durée que pour des fins historiques, statistiques, culturelles ou scientifiques, avec information de l’IPDCP et de la personne concernée.</p>
+      <p>Les durées envisagées, à confirmer par la LTCC, sont les suivantes. Messages de contact : le temps du traitement, puis jusqu’à trois ans après le dernier échange si un suivi le justifie. Bénévoles non retenus : six mois. Bénévoles actifs : durée de l’engagement, puis archive limitée. Dons et pièces comptables : durée légale applicable, à confirmer. Témoignages publiés : jusqu’au retrait ou jusqu’à la fin de la durée annoncée dans le consentement. Preuve d’un consentement : durée nécessaire pour démontrer que le traitement était autorisé. Journaux techniques de sécurité : durée courte, proportionnée au besoin de détecter un incident.</p>
+      <p>À l’échéance, les données sont supprimées ou anonymisées. L’anonymisation doit empêcher toute réidentification raisonnable. Une donnée de santé n’est pas conservée « au cas où ».</p>
+      <p>L’article 50 permet aux ayants droit d’une personne décédée, justifiant de leur identité, d’exiger que le décès soit pris en compte et que les mises à jour nécessaires soient faites. La LTCC répondra à une telle demande après vérification de l’identité et de la qualité du demandeur.</p>
+
+      <h2 id="securite">14. Sécurité et confidentialité</h2>
+      <p>L’article 51 impose la confidentialité du traitement. L’article 52 impose de prendre toute précaution utile pour empêcher que les données soient déformées, endommagées, ou accessibles à des tiers non autorisés. Il demande notamment que les personnes autorisées n’accèdent qu’aux données relevant de leur compétence, et que l’identité des destinataires puisse être vérifiée.</p>
+      <p>Les mesures envisagées comprennent : un accès limité aux personnes habilitées, des mots de passe robustes, une messagerie dont l’accès est restreint, des sauvegardes protégées, une mise à jour des outils, et un engagement de confidentialité. Les données de santé, si elles sont un jour collectées, seront séparées des outils grand public lorsque cela est possible, et ne seront pas stockées dans une boîte partagée sans contrôle d’accès.</p>
+      <p>Aucun système n’est invulnérable. C’est pourquoi la section suivante décrit la conduite à tenir en cas d’incident. La LTCC devra aussi vérifier que son hébergeur offre des garanties suffisantes, conformément à l’article 20.</p>
+
+      <h2 id="transferts">15. Hébergement et transferts hors du Togo</h2>
+      <p>L’article 28 interdit de transférer des données vers un pays tiers si cet État n’assure pas un niveau de protection suffisant. Avant tout transfert, le responsable doit informer l’IPDCP, qui donne un avis motivé. L’article 29 admet certains transferts ponctuels, notamment avec le consentement exprès de la personne, ou lorsque le transfert est nécessaire à la sauvegarde de sa vie. L’article 30 permet à l’IPDCP d’autoriser un transfert vers un pays sans protection adéquate si des garanties suffisantes sont offertes.</p>
+      <p>Si le site, la messagerie ou un outil de don est hébergé hors du Togo, la LTCC devra identifier le pays, le prestataire, et accomplir les formalités requises avant le transfert. Cette information sera ajoutée ici. Tant que l’hébergement définitif n’est pas choisi, aucun transfert lié aux formulaires n’a lieu, puisque les formulaires n’envoient rien.</p>
+      <p>Pour un visiteur européen, un transfert hors de son pays peut aussi relever du RGPD. La LTCC s’engage à ne pas organiser un tel transfert sans base légale et sans information.</p>
+
+      <h2 id="droits">16. Vos droits et comment les exercer</h2>
+      <p>L’article 35 énumère les informations à communiquer lors de la collecte : identité du responsable, finalités, catégories de données, destinataires, caractère obligatoire ou non des réponses, possibilité de ne plus figurer dans le fichier, droits d’accès et de rectification, durée de conservation, et transferts éventuels. Cette politique et les mentions placées sous chaque formulaire visent à fournir ces informations.</p>
+      <p>L’article 39 ouvre le droit d’accès à toute personne justifiant de son identité. Vous pouvez demander si des données vous concernant sont traitées, en obtenir communication, et connaître les finalités, les catégories et les destinataires. L’article 40 prévoit la délivrance d’une copie. L’article 43 permet de s’opposer par écrit aux demandes manifestement abusives ; en cas de contestation, la charge de la preuve incombe au responsable.</p>
+      <p>L’article 45 ouvre le droit d’opposition pour motifs légitimes, et un droit spécifique lorsque des données sont utilisées à des fins de prospection. L’article 46 permet d’exiger la rectification, la mise à jour, le verrouillage ou la suppression de données inexactes, incomplètes, équivoques, périmées, ou dont le traitement est interdit. Les articles 47 à 49 organisent le droit à l’effacement et le droit à l’oubli numérique.</p>
+      <p>Pour exercer un droit, écrivez à l’adresse de contact de la Ligue, avec l’objet « Données personnelles ». Indiquez votre nom, le droit exercé et un moyen de vous répondre. Une preuve d’identité pourra être demandée si un doute existe, sans collecter plus que nécessaire. La Ligue répondra dans un délai raisonnable. Si la demande concerne des données de santé détenues dans un cadre de patient, l’article 42 pourra conduire à passer par un médecin désigné.</p>
+      <p>Vous pouvez aussi retirer un consentement, vous opposer à une lettre d’information, et demander la limitation d’un usage. Lorsque le RGPD s’applique à votre situation, vous pouvez également invoquer ses droits, notamment l’accès, la rectification, l’effacement, la limitation, l’opposition et la portabilité, dans les conditions de ce règlement.</p>
+
+      <h2 id="violation">17. En cas de violation de données</h2>
+      <p>Une violation est un accès non autorisé, une perte, une divulgation ou une altération de données. Dès qu’un incident est suspecté, la Ligue devra : contenir l’incident, préserver les traces utiles, évaluer les données et les personnes concernées, et réduire le risque, par exemple en changeant des accès ou en prévenant un prestataire.</p>
+      <p>Si des données de santé ou des données permettant une usurpation sont concernées, les personnes touchées seront informées lorsque cette information peut leur permettre de se protéger, sauf si la loi impose un autre ordre de priorité. L’IPDCP sera informée selon les obligations applicables. Le texte de la loi n° 2019-014 organise les pouvoirs de l’Instance et les sanctions ; la procédure précise de notification d’une violation devra être confirmée avec l’IPDCP et le conseil de la LTCC, car cette politique ne doit pas inventer un délai que la loi ne fixe pas dans les articles cités ici.</p>
+      <p>Un registre interne des incidents sera tenu : date, nature, données concernées, mesures prises, décision d’informer ou non. Ce registre ne contient que ce qui est nécessaire à la preuve et à l’amélioration de la sécurité.</p>
+      <p>Si vous pensez que vos données ont été exposées, écrivez à la Ligue. Ne renvoyez pas dans votre message plus de données sensibles que nécessaire.</p>
+
+      <h2 id="ipdcp">18. Réclamation</h2>
+      <p>Si vous estimez que vos droits ne sont pas respectés, contactez d’abord la LTCC afin qu’une solution soit cherchée. Vous pouvez aussi saisir l’IPDCP. L’article 13 permet à toute personne de saisir l’Instance, par elle-même, par son avocat ou par une personne dûment mandatée.</p>
+      <p>IPDCP, Agoè 2 Lions, Lomé, Togo. Courriel : contact@ipdcp.tg. Téléphone : (+228) 22 25 13 34 et (+228) 70 36 33 33. Site : <ExternalLink href="https://ipdcp.tg" label="ipdcp.tg" />.</p>
+      <p>L’article 71 prévoit que l’Instance peut, après mise en demeure et procédure contradictoire, prononcer un retrait d’autorisation ou une amende ne pouvant excéder cent millions de francs CFA. D’autres sanctions pénales existent, notamment aux articles 79 et suivants, en cas de manquements graves. Ces dispositions rappellent que la confidentialité n’est pas une formule : c’est une obligation.</p>
+
+      <h2>19. Modifications</h2>
+      <p>Cette politique pourra être mise à jour lorsque la LTCC confirmera son identité juridique, ses outils, ses durées et ses prestataires. La date de version figurera en tête de page. Un changement important sera signalé sur le site. La version applicable est celle publiée au moment de votre démarche, sous réserve de vos droits.</p>
+      <p>Pour toute question, la porte d’entrée reste la même : écrire à la Ligue, sans avoir à raconter votre maladie si vous ne le souhaitez pas.</p>
+    </div>
+    </div>
+  </section>
+</BaseLayout>

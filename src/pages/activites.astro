@@ -1,0 +1,219 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import ExternalLink from "../components/ExternalLink.astro";
+import Picture from "../components/Picture.astro";
+import { pageSeo } from "../data/seo";
+const seo = pageSeo.activites;
+---
+<BaseLayout
+  title="Nos activités"
+  description={seo.description}
+  image={seo.image}
+  imageAlt={seo.imageAlt}
+  crumbs={[{ href: "/", label: "Accueil" }, { label: "Nos activités" }]}
+>
+  <PageHero
+    eyebrow="Nos activités"
+    title="Agir près de vous"
+    lead="Campagnes, visites, dons et plaidoyer : la Ligue se tient auprès des personnes malades et de leurs familles."
+    image="/images/community-walk-800.webp"
+    imageAlt="Familles réunies, photographie d’illustration. Ce ne sont pas des membres de la LTCC."
+    variant="collage"
+    imageSecondary="/images/family-studio-800.webp"
+    imageSecondaryAlt="Parents et enfant souriants, photographie d’illustration."
+    badgeTitle="Sur le terrain, près de vous"
+    badgeText="Campagnes, visites et gestes de solidarité."
+  />
+
+  <section class="section section-tight-top">
+    <div class="wrap campaign-pair reveal">
+      <a class="photo-card rose" href="#octobre-rose">
+        <Picture src="/images/hero-joy-800.webp" alt="Femme souriante, photographie d’illustration pour Octobre Rose." width={800} height={1200} loading="eager" />
+        <div class="photo-copy">
+          <h2>Octobre Rose</h2>
+          <p>Parler du dépistage, avec douceur et sans attendre.</p>
+        </div>
+      </a>
+      <a class="photo-card bleu" href="#novembre-bleu">
+        <Picture src="/images/man-joy-800.webp" alt="Homme souriant, photographie d’illustration pour Novembre Bleu." width={800} height={1183} loading="eager" />
+        <div class="photo-copy">
+          <h2>Novembre Bleu</h2>
+          <p>La santé des hommes mérite aussi d’être dite.</p>
+        </div>
+      </a>
+    </div>
+    <p class="wrap source-note">Les actions présentées sont celles rapportées par la presse. Les détails non confirmés sont signalés plus bas.</p>
+  </section>
+
+  <section class="section" id="octobre-rose">
+    <div class="wrap timeline">
+      <article class="moment rose reveal">
+        <Picture src="/images/hero-joy-800.webp" alt="Femme souriante, photographie d’illustration pour Octobre Rose." width={800} height={1200} />
+        <div class="copy">
+          <p class="eyebrow">Campagne</p>
+          <h2>Octobre Rose</h2>
+          <p>Espérance et Vie Nouvelle a lancé Octobre Rose au Togo en 2009. La campagne est ensuite portée avec la Ligue Togolaise Contre le Cancer.</p>
+          <p>En 2025, la 17e édition a démarré le 1er octobre, sur le thème « Accès équitable au dépistage et aux soins : un droit pour toutes les femmes ». Le dépistage à tarif réduit du sein et du col était annoncé jusqu’au 31 octobre 2025.</p>
+          <p>Tarifs solidaires publiés à Lomé : 12 000 F CFA pour la mammographie, échographie comprise si nécessaire, et 13 000 F CFA pour le col de l’utérus.</p>
+          <p>En octobre 2026, la presse décrit une mobilisation renouvelée, toujours portée par EVN et la LTCC.</p>
+          <p class="source-note">
+            <ExternalLink href="https://l-frii.com/togo-lassociation-esperance-et-vie-nouvelle-au-chevet-des-femmes-victimes-du-cancer/" label="L-FRII, février 2019" /> ·
+            <ExternalLink href="https://gmatwebtv.tg/octobre-rose-2025-demarrage-des-campagnes-de-depistage-des-le-1-octobre-autogo/" label="GMAT Web TV, 1er octobre 2025" /> ·
+            <ExternalLink href="https://www.republicoftogo.com/toutes-les-rubriques/sante/mobilisation-renouvelee-contre-le-cancer-du-sein" label="République Togolaise, 2 octobre 2026" />
+          </p>
+        </div>
+      </article>
+
+      <article class="moment bleu reverse reveal" id="novembre-bleu">
+        <Picture src="/images/man-joy-800.webp" alt="Homme souriant, photographie d’illustration pour Novembre Bleu." width={800} height={1183} />
+        <div class="copy">
+          <p class="eyebrow">Santé des hommes</p>
+          <h2>Novembre Bleu</h2>
+          <p>Le 4 novembre 2025, la LTCC a lancé une campagne nationale de dépistage du cancer de la prostate, « Novembre Bleu 2025 », avec des partenaires médicaux.</p>
+          <p>Selon GLOBOCAN 2024, la prostate est le premier cancer chez les hommes au Togo, avec 548 nouveaux cas estimés et 333 décès estimés.</p>
+          <p><span class="badge badge-warn">À confirmer par la LTCC</span> Centres, tarifs et calendrier 2026.</p>
+          <p class="source-note"><ExternalLink href="https://gmatwebtv.tg/lancement-de-la-campagne-nationale-de-depistage-du-cancer-de-la-prostate-novembre-bleu-2025/" label="GMAT Web TV, 4 novembre 2025" /> · <ExternalLink href="https://gco.iarc.who.int/media/globocan/factsheets/populations/768-togo-fact-sheet.pdf" label="CIRC, fiche GLOBOCAN 2024 Togo" /></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section-white" id="depistage">
+    <div class="wrap reveal">
+      <p class="eyebrow">Dépistage</p>
+      <h2>Des examens plus accessibles, pendant la campagne</h2>
+      <p class="lead">Ces lieux ont été cités pour Octobre Rose 2025 à Lomé. Les mêmes tarifs ne sont pas garantis hors campagne.</p>
+      <p><span class="badge badge-warn">À confirmer par la LTCC</span></p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Tableau">
+        <table>
+          <thead>
+            <tr><th>Structure citée en 2025</th><th>Lieu indiqué</th><th>Note</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Centre International de Cancérologie de Lomé (CICL)</td><td>Amadahomé</td><td>Partenaire de campagne cité</td></tr>
+            <tr><td>Clinique ALPIA</td><td>Hanoukopé</td><td>Partenaire de campagne cité</td></tr>
+            <tr><td>Clinique La Bonté</td><td>Agbalépédo</td><td>Partenaire de campagne cité</td></tr>
+            <tr><td>Clinique Mawubedzro</td><td>Aflao Gakli</td><td>Partenaire de campagne cité</td></tr>
+            <tr><td>Clinique médico-chirurgicale ISIS</td><td>Amadahomé</td><td>Partenaire de campagne cité</td></tr>
+            <tr><td>Hôpital Dogta-Lafiè</td><td>Agoè</td><td>Partenaire de campagne cité</td></tr>
+            <tr><td>Hôpital privé Autel d’Élie</td><td>Bè</td><td>Partenaire de campagne cité</td></tr>
+            <tr><td>Hôpital privé Source de Vie</td><td>Avedji</td><td>Orthographe du quartier à confirmer</td></tr>
+            <tr><td>Polycliniques Wossinu et Gbogbo</td><td>Ave Maria</td><td>Dépistage du col seulement, selon le communiqué</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source-note">Source : <ExternalLink href="https://gmatwebtv.tg/octobre-rose-2025-demarrage-des-campagnes-de-depistage-des-le-1-octobre-autogo/" label="communiqué LTCC relayé par GMAT Web TV, 1er octobre 2025" />. D’autres structures pouvaient se joindre à la campagne.</p>
+    </div>
+  </section>
+
+  <section class="section" id="accompagnement">
+    <div class="wrap reveal">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Accompagnement</p>
+          <h2>Rester auprès des personnes malades</h2>
+        </div>
+      </div>
+      <div class="cards-3">
+        <article class="card">
+          <Picture src="/images/aid-table-800.webp" alt="Distribution solidaire, photographie d’illustration." width={800} height={534} />
+          <div class="card-body">
+            <h3>Kits de soins</h3>
+            <p>En janvier 2021, des femmes malades du cancer du sein ont reçu des kits lors de la 12e édition d’Octobre Rose, avec le soutien de l’UNFPA.</p>
+            <p class="source-note"><ExternalLink href="https://atop.tg/12e-edition-doctobre-rose-des-femmes-malades-du-cancer-de-sein-beneficient-de-kits-de-soin/" label="ATOP" /></p>
+          </div>
+        </article>
+        <article class="card">
+          <Picture src="/images/women-together-800.webp" alt="Femmes souriantes ensemble, photographie d’illustration." width={800} height={1200} />
+          <div class="card-body">
+            <h3>Prothèses mammaires</h3>
+            <p>Le 24 mai 2025, NUTIFAFA SHELTER a remis un lot de prothèses à la LTCC. La presse indique que la Ligue en distribue depuis 2009.</p>
+            <p class="source-note"><ExternalLink href="https://gmatwebtv.tg/la-ltcc-evn-receptionne-un-lot-de-protheses-mammaires/" label="GMAT Web TV, 17 juin 2025" /></p>
+          </div>
+        </article>
+        <article class="card">
+          <Picture src="/images/volunteer-help-800.webp" alt="Aide à une personne, photographie d’illustration." width={800} height={534} />
+          <div class="card-body">
+            <h3>Visites aux malades</h3>
+            <p>En avril 2026, le président de la LTCC a indiqué des visites périodiques pour soutenir les malades et évaluer leurs besoins.</p>
+            <p><span class="badge badge-warn">Modalités à confirmer</span></p>
+            <p class="source-note"><ExternalLink href="https://atop.tg/la-ltcc-vole-au-secours-des-enfants-atteints-de-cancer-du-chu-sylvanus-olympio/" label="ATOP, 3 avril 2026" /></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white" id="enfants">
+    <div class="wrap">
+      <article class="moment reveal">
+        <Picture src="/images/children-joy-800.webp" alt="Enfants souriants, photographie d’illustration. Ce ne sont pas des patients du CHU." width={800} height={1000} />
+        <div class="copy">
+          <p class="eyebrow">Cancers de l’enfant</p>
+          <h2>Aux côtés des enfants du CHU</h2>
+          <p>Le 3 avril 2026, la LTCC a visité les enfants atteints de cancer au centre d’oncopédiatrie du CHU Sylvanus Olympio. Elle a remis des vivres, des non-vivres et des médicaments non pris en charge. Le don était estimé à environ 3 millions, selon l’ATOP.</p>
+          <p>Le 3 septembre 2026, pour Septembre en Or, la LTCC et des employés de TEDIS PHARMA ont offert des kits alimentaires et d’hygiène aux enfants du même CHU.</p>
+          <p>La Dre Pékemsi Prénam a rappelé que les cancers de l’enfant se guérissent dans une large proportion des cas lorsqu’ils sont détectés tôt.</p>
+          <p class="source-note"><ExternalLink href="https://atop.tg/la-ltcc-vole-au-secours-des-enfants-atteints-de-cancer-du-chu-sylvanus-olympio/" label="ATOP, 3 avril 2026" /> · <ExternalLink href="https://gmatwebtv.tg/septembre-en-or-enfants-malades-du-cancer-la-ltcc-appelle-a-plus-dactions/" label="GMAT Web TV, 6 septembre 2026" /></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="sang">
+    <div class="wrap">
+      <article class="moment reverse reveal">
+        <Picture src="/images/blood-donation-800.webp" alt="Don de sang, photographie d’illustration." width={800} height={472} />
+        <div class="copy">
+          <p class="eyebrow">16 octobre 2026</p>
+          <h2>Donner son sang, un geste d’Octobre Rose</h2>
+          <p>Le vendredi 16 octobre 2026, la Société aéroportuaire de Lomé-Tokoin a accueilli une collecte de sang. L’initiative venait de Women in Logistics – Africa (WILA Togo).</p>
+          <p>La mobilisation a associé la SALT, le CNTS-Togo, la Ligue, NSIA Assurances Togo et AHOME. La campagne devait se poursuivre du 19 au 31 octobre chez les partenaires.</p>
+          <p class="source-note"><ExternalLink href="https://www.aeroportdelome.com/actualite/la-plateforme-aeroportuaire-mobilisee-pour-le-don-de-sang-et-la-prevention-des-cancers" label="Aéroport de Lomé, 19 octobre 2026" /></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section-white" id="plaidoyer">
+    <div class="wrap reveal">
+      <p class="eyebrow">Plaidoyer</p>
+      <h2>Demander un accès plus juste</h2>
+      <p class="lead">Le 6 octobre 2025, la Ligue a appelé à un sursaut collectif. Le nom du président varie selon les médias ; le site retient Stéphan AWITY, sous réserve de confirmation.</p>
+      <div class="cards-2">
+        <article class="card"><div class="card-body">
+          <h3>Propositions rapportées</h3>
+          <ul>
+            <li>Créer un Fonds national de solidarité contre le cancer.</li>
+            <li>Subventionner complètement le traitement des cancers pédiatriques.</li>
+            <li>Rendre le dépistage gratuit ou en réduire le coût.</li>
+            <li>Inclure la chimiothérapie dans l’Assurance Maladie Universelle. Le coût cité était de 300 000 à 500 000 F CFA par séance.</li>
+          </ul>
+        </div></article>
+        <article class="card"><div class="card-body">
+          <h3>Ce que la presse a retenu</h3>
+          <p>La Ligue indiquait plus de 5 000 nouveaux cas et plus de 3 000 décès par an. Elle citait aussi 973 cas de cancer du sein pour 584 décès, et 334 morts pour 511 cas de cancer du col. Ces chiffres sont ceux de la Ligue en 2025, distincts de GLOBOCAN 2024.</p>
+          <p class="source-note"><ExternalLink href="https://www.republicoftogo.com/toutes-les-rubriques/sante/plus-de-3-000-deces-par-an-la-ligue-togolaise-contre-le-cancer-tire-la-sonnette-d-alarme" label="République Togolaise, 6 octobre 2025" /></p>
+        </div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="partenaires">
+    <div class="wrap reveal">
+      <p class="eyebrow">Acteurs</p>
+      <h2>Celles et ceux qui avancent avec la Ligue</h2>
+      <div class="partners">
+        <article class="partner"><strong>EVN</strong><span>Fondée en 2006. Stéphan AWITY en est présenté comme directeur exécutif.</span></article>
+        <article class="partner"><strong>Ministère de la Santé</strong><span>Réception des responsables rapportée en octobre 2025. Partenariat à préciser.</span></article>
+        <article class="partner"><strong>UNFPA</strong><span>Soutien cité pour des kits en janvier 2021.</span></article>
+        <article class="partner"><strong>Vlisco</strong><span>Partenaire cité en 2019 et en 2017.</span></article>
+        <article class="partner"><strong>NUTIFAFA SHELTER</strong><span>Remise de prothèses en mai 2025.</span></article>
+        <article class="partner"><strong>TEDIS PHARMA</strong><span>Accompagnement du don de septembre 2026.</span></article>
+        <article class="partner"><strong>WILA, SALT, CNTS, NSIA, AHOME</strong><span>Collecte de sang d’octobre 2026.</span></article>
+        <article class="partner"><strong>Autres acteurs</strong><span class="badge badge-warn">À confirmer par la LTCC</span><span> Aucun logo n’est reproduit, faute de fichiers officiels.</span></article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

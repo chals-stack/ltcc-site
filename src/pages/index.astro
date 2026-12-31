@@ -1,0 +1,419 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Helpline from "../components/Helpline.astro";
+import ExternalLink from "../components/ExternalLink.astro";
+import Picture from "../components/Picture.astro";
+import { pageSeo } from "../data/seo";
+const seo = pageSeo.home;
+---
+<BaseLayout
+  title="Accueil · Ligue Togolaise Contre le Cancer"
+  description={seo.description}
+  image={seo.image}
+  imageAlt={seo.imageAlt}
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Lomé · À vos côtés</p>
+        <h1>Vous n’avez pas à traverser cela <em>seul</em>.</h1>
+        <p class="lead">Si vous venez d’apprendre un diagnostic, pour vous ou pour un proche, la Ligue est là pour écouter, orienter et marcher avec vous. Prenez le temps qu’il vous faut.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/ressources/">Je viens d’apprendre un diagnostic</a>
+          <a class="btn btn-ghost" href="/contact/">Parler à la Ligue</a>
+        </div>
+        <p class="hero-note">Ces pages vous aident à poser vos questions. Elles ne remplacent pas votre médecin.</p>
+      </div>
+      <figure class="hero-media">
+        <picture>
+          <source type="image/avif" srcset="/images/hero-accueil-800.avif 640w, /images/hero-accueil.avif 1080w" sizes="(max-width: 960px) 92vw, 600px" />
+          <source type="image/webp" srcset="/images/hero-accueil-800.webp 640w, /images/hero-accueil.webp 1080w" sizes="(max-width: 960px) 92vw, 600px" />
+          <img
+            src="/images/hero-accueil.jpg"
+            srcset="/images/hero-accueil-800.jpg 640w, /images/hero-accueil.jpg 1080w"
+            sizes="(max-width: 960px) 92vw, 600px"
+            alt="Une jeune femme enlace tendrement une femme âgée aux cheveux gris en souriant, dans un moment de soutien familial chaleureux."
+            width="1080"
+            height="666"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
+        <figcaption class="hero-caption">Compassion et espoir — pour les femmes et pour les hommes, à tout âge.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="paths-section" aria-label="Choisir votre situation">
+    <div class="wrap paths">
+      <a class="path-card" href="/ressources/">
+        <span class="icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10z"/></svg>
+        </span>
+        <h2>Je viens d’apprendre un diagnostic</h2>
+        <p>Les premiers jours peuvent être confus. Voici des pas simples, et les questions à poser.</p>
+        <span class="go">Ouvrir le guide</span>
+      </a>
+      <a class="path-card" href="/ressources/#proches">
+        <span class="icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.4"/><path d="M3.5 19c.6-3 2.6-4.6 5.5-4.6S14 16 14.6 19"/><path d="M14 14.6c2.2.2 3.8 1.6 4.4 4.4"/></svg>
+        </span>
+        <h2>Je suis un proche</h2>
+        <p>Votre présence compte déjà. Des repères pour écouter, aider, et prendre soin de vous aussi.</p>
+        <span class="go">Voir les repères</span>
+      </a>
+      <a class="path-card" href="/benevolat/">
+        <span class="icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-4.2-7-9.2A3.8 3.8 0 0 1 12 9a3.8 3.8 0 0 1 7 2.8C19 16.8 12 21 12 21z"/><path d="M12 9V4"/></svg>
+        </span>
+        <h2>Je veux aider</h2>
+        <p>Du temps, un don, une parole. Chaque geste peut alléger un chemin.</p>
+        <span class="go">Voir comment agir</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="stats-band">
+    <div class="wrap reveal">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Pourquoi agir tôt</p>
+          <h2>Comprendre, sans tout porter d’un coup</h2>
+        </div>
+        <p>Ces repères vous aident à voir l’ampleur du besoin, et l’espoir d’un dépistage plus tôt.</p>
+      </div>
+      <div class="stats">
+        <article class="stat">
+          <strong>7 031</strong>
+          <span>nouveaux cas estimés au Togo en 2024</span>
+        </article>
+        <article class="stat">
+          <strong>4 351</strong>
+          <span>décès estimés au Togo en 2024</span>
+        </article>
+        <article class="stat">
+          <strong>1 701</strong>
+          <span>nouveaux cas de cancer du sein estimés</span>
+        </article>
+        <article class="stat">
+          <strong>2009</strong>
+          <span>Octobre Rose commence au Togo, avec EVN</span>
+        </article>
+      </div>
+      <p class="source-note">Estimations : <ExternalLink href="https://gco.iarc.who.int/media/globocan/factsheets/populations/768-togo-fact-sheet.pdf" label="CIRC, GLOBOCAN 2024, fiche Togo" />. Octobre Rose : <ExternalLink href="https://l-frii.com/togo-lassociation-esperance-et-vie-nouvelle-au-chevet-des-femmes-victimes-du-cancer/" label="L-FRII, février 2019" />. En octobre 2025, la Ligue a aussi indiqué à la presse plus de 5 000 nouveaux cas et plus de 3 000 décès par an. <ExternalLink href="https://www.republicoftogo.com/toutes-les-rubriques/sante/plus-de-3-000-deces-par-an-la-ligue-togolaise-contre-le-cancer-tire-la-sonnette-d-alarme" label="République Togolaise, 6 octobre 2025" />. Ces chiffres de plaidoyer sont distincts de GLOBOCAN.</p>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="wrap reveal">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Votre parcours</p>
+          <h2>Quatre pas, à votre rythme</h2>
+        </div>
+      </div>
+      <div class="process">
+        <article class="step">
+          <div class="num">1</div>
+          <h3>Respirer</h3>
+          <p>Vous n’avez pas à tout comprendre aujourd’hui. Le choc est normal.</p>
+        </article>
+        <article class="step">
+          <div class="num">2</div>
+          <h3>Être écouté</h3>
+          <p>Appelez, écrivez, ou venez avec vos questions. Nous vous orientons.</p>
+        </article>
+        <article class="step">
+          <div class="num">3</div>
+          <h3>Trouver un appui</h3>
+          <p>Dépistage, accompagnement, proches : un chemin se dessine pas à pas.</p>
+        </article>
+        <article class="step">
+          <div class="num">4</div>
+          <h3>Avancer ensemble</h3>
+          <p>La Ligue reste présente, avec les soignants et les personnes qui vous aiment.</p>
+        </article>
+      </div>
+      <p class="source-note">Les modalités précises d’accueil sont à confirmer par la LTCC.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap reveal">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Comment la Ligue aide</p>
+          <h2>Un appui concret, près de vous</h2>
+        </div>
+        <a class="btn btn-ghost" href="/activites/">Voir les actions</a>
+      </div>
+      <div class="cards-4">
+        <article class="service-card">
+          <span class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12h4l2-5 4 10 2-5h4"/></svg></span>
+          <h3>Écouter et orienter</h3>
+          <p>Vous pouvez demander où aller. La Ligue ne pose pas de diagnostic à votre place.</p>
+        </article>
+        <article class="service-card">
+          <span class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="6"/><path d="M20 20l-3.2-3.2"/></svg></span>
+          <h3>Faciliter le dépistage</h3>
+          <p>Pendant les campagnes, des examens à tarif réduit ont été proposés à Lomé.</p>
+        </article>
+        <article class="service-card">
+          <span class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10z"/></svg></span>
+          <h3>Accompagner</h3>
+          <p>Kits, visites, prothèses et aide aux enfants font partie des actions menées.</p>
+        </article>
+        <article class="service-card">
+          <span class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19V9l7-5 7 5v10"/><path d="M9 19v-6h6v6"/></svg></span>
+          <h3>Porter votre voix</h3>
+          <p>La Ligue plaide pour un accès plus juste aux soins et au dépistage.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="wrap reveal">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Sur le terrain</p>
+          <h2>Des campagnes qui rapprochent les soins</h2>
+        </div>
+        <a class="btn btn-ghost" href="/activites/">Toutes les activités</a>
+      </div>
+      <div class="cards-3">
+        <a class="photo-card rose" href="/activites/#octobre-rose">
+          <Picture src="/images/hero-joy-800.webp" alt="Femme souriante, photographie d’illustration pour Octobre Rose." width={800} height={1200} />
+          <div class="photo-copy">
+            <h3>Octobre Rose</h3>
+            <p>Sensibiliser et dépister, avec Espérance et Vie Nouvelle.</p>
+          </div>
+        </a>
+        <a class="photo-card bleu" href="/activites/#novembre-bleu">
+          <Picture src="/images/man-joy-800.webp" alt="Homme souriant, photographie d’illustration pour Novembre Bleu." width={800} height={1183} />
+          <div class="photo-copy">
+            <h3>Novembre Bleu</h3>
+            <p>Parler aussi du cancer de la prostate, sans tabou.</p>
+          </div>
+        </a>
+        <a class="photo-card" href="/activites/#enfants">
+          <Picture src="/images/children-joy-800.webp" alt="Enfants souriants, photographie d’illustration. Ce ne sont pas des patients de la LTCC." width={800} height={1000} />
+          <div class="photo-copy">
+            <h3>Enfants malades</h3>
+            <p>Des visites et des dons auprès des enfants hospitalisés.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="communaute">
+    <div class="wrap reveal">
+      <div class="community-grid">
+        <figure class="community-media">
+          <picture>
+            <source type="image/avif" srcset="/images/communaute-ltcc-800.avif 600w, /images/communaute-ltcc.avif 1000w" sizes="(max-width: 960px) 92vw, 560px" />
+            <source type="image/webp" srcset="/images/communaute-ltcc-800.webp 600w, /images/communaute-ltcc.webp 1000w" sizes="(max-width: 960px) 92vw, 560px" />
+            <img
+              src="/images/communaute-ltcc.jpg"
+              srcset="/images/communaute-ltcc-800.jpg 600w, /images/communaute-ltcc.jpg 1000w"
+              sizes="(max-width: 960px) 92vw, 560px"
+              alt="Un homme âgé portant une casquette sourit et pose affectueusement la main vers un jeune homme assis face à lui, en extérieur dans une lumière chaude."
+              width="1000"
+              height="695"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <figcaption>Des vies, des âges, une même dignité : la solidarité commence au cœur de la communauté.</figcaption>
+        </figure>
+        <div>
+          <p class="eyebrow">Communauté &amp; solidarité</p>
+          <h2>Une présence qui unit les générations</h2>
+          <p class="lead">Face à la maladie, la famille, les voisins, les bénévoles et les soignants forment un cercle essentiel. La Ligue agit pour que personne n’ait à porter le silence seul.</p>
+          <ul class="community-pillars">
+            <li>
+              <strong>Les proches comptent</strong>
+              Écouter sans juger, accompagner aux rendez-vous et préserver aussi son propre souffle.
+            </li>
+            <li>
+              <strong>Parler aux femmes comme aux hommes</strong>
+              Briser les tabous autour du dépistage, à tout âge, dans les quartiers et les familles.
+            </li>
+            <li>
+              <strong>Agir ensemble sur le terrain</strong>
+              Bénévoles, associations sœurs et établissements de santé avancent côte à côte à Lomé et au Togo.
+            </li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/benevolat/">Rejoindre les bénévoles</a>
+            <a class="btn btn-ghost" href="/ressources/#proches">Repères pour les proches</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="wrap reveal">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Ensemble</p>
+          <h2>Une lutte qui se mène à plusieurs</h2>
+        </div>
+        <a class="btn btn-ghost" href="/activites/#partenaires">Voir les acteurs</a>
+      </div>
+      <div class="partners">
+        <article class="partner"><strong>EVN</strong><span>Espérance et Vie Nouvelle, association sœur fondée en 2006.</span></article>
+        <article class="partner"><strong>CHU Sylvanus Olympio</strong><span>Visites et dons aux enfants malades, en 2026.</span></article>
+        <article class="partner"><strong>Centres de Lomé</strong><span>Lieux cités pour le dépistage d’Octobre Rose 2025.</span></article>
+        <article class="partner"><strong>WILA, SALT, CNTS</strong><span>Collecte de sang du 16 octobre 2026.</span></article>
+      </div>
+      <p class="source-note">Noms issus de la presse. Aucun logo de partenaire n’est reproduit, faute de fichiers officiels.</p>
+    </div>
+  </section>
+
+  <section class="section section-pink">
+    <div class="wrap reveal">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Paroles</p>
+          <h2>Ce que l’on a besoin d’entendre</h2>
+        </div>
+        <p class="source-note">Paroles d’illustration, pas des témoignages de patients.</p>
+      </div>
+      <div class="slider" data-slider>
+        <div class="slider-track" id="quotes">
+          <blockquote class="quote">
+            <span class="badge">Illustration</span>
+            <p>« J’avais besoin que quelqu’un me dise : vous pouvez poser toutes vos questions. »</p>
+            <div class="quote-person">
+              <Picture src="/images/hero-joy-800.webp" alt="" width={48} height={48} decorative />
+              <span>Une personne qui cherche un premier repère</span>
+            </div>
+          </blockquote>
+          <blockquote class="quote">
+            <span class="badge">Illustration</span>
+            <p>« Accompagner mon père, c’était aussi apprendre à demander de l’aide. »</p>
+            <div class="quote-person">
+              <Picture src="/images/man-joy-800.webp" alt="" width={48} height={48} decorative />
+              <span>Un proche, à Lomé</span>
+            </div>
+          </blockquote>
+          <blockquote class="quote">
+            <span class="badge">Illustration</span>
+            <p>« Le dépistage m’a fait peur. En parler m’a aidée à prendre rendez-vous. »</p>
+            <div class="quote-person">
+              <Picture src="/images/woman-smile-800.webp" alt="" width={48} height={48} decorative />
+              <span>Une femme avant un examen</span>
+            </div>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="wrap">
+      <Helpline />
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap reveal">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Questions fréquentes</p>
+          <h2>Des réponses simples pour avancer plus sereinement</h2>
+        </div>
+        <a class="btn btn-ghost" href="/ressources/">Ouvrir tout le guide</a>
+      </div>
+      <div class="faq-grid">
+        <figure class="faq-media">
+          <picture>
+            <source type="image/avif" srcset="/images/faq-ltcc-800.avif 560w, /images/faq-ltcc.avif 736w" sizes="(max-width: 960px) 92vw, 440px" />
+            <source type="image/webp" srcset="/images/faq-ltcc-800.webp 560w, /images/faq-ltcc.webp 736w" sizes="(max-width: 960px) 92vw, 440px" />
+            <img
+              src="/images/faq-ltcc.jpg"
+              srcset="/images/faq-ltcc-800.jpg 560w, /images/faq-ltcc.jpg 736w"
+              sizes="(max-width: 960px) 92vw, 440px"
+              alt="Trois fillettes assises côte à côte sur un bidon métallique en portrait noir et blanc, se chuchotant à l’oreille."
+              width="736"
+              height="981"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <figcaption>Il n’y a pas de petite question : oser demander est déjà un premier pas.</figcaption>
+        </figure>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Que faire juste après l’annonce d’un diagnostic ?</summary>
+            <div class="faq-answer">
+              <p>Prenez le temps de respirer. Vous pouvez demander un second rendez-vous, venir accompagné d’un proche et noter vos questions par écrit. La Ligue écoute et oriente, sans remplacer votre médecin.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>La Ligue pose-t-elle un diagnostic médical ?</summary>
+            <div class="faq-answer">
+              <p>Non. La LTCC informe, écoute, oriente et facilite l’accès aux campagnes de dépistage. Seule votre équipe médicale au Togo est compétente pour poser un diagnostic et définir un traitement.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Où se faire dépister à Lomé pendant les campagnes ?</summary>
+            <div class="faq-answer">
+              <p>Lors des campagnes comme Octobre Rose, des examens à tarifs solidaires sont annoncés dans plusieurs centres partenaires de Lomé. Retrouvez la liste des lieux cités sur la page <a href="/ressources/#depistage-togo">Ressources</a>.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Comment soutenir un proche touché par le cancer ?</summary>
+            <div class="faq-answer">
+              <p>Votre présence simple compte déjà beaucoup : écouter sans précipiter les réponses, aider pour les démarches ou les trajets, et penser aussi à préserver votre propre équilibre. Voir nos <a href="/ressources/#proches">repères pour les proches</a>.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Comment devenir bénévole ou soutenir une action ?</summary>
+            <div class="faq-answer">
+              <p>Vous pouvez consacrer un peu de temps lors des campagnes de sensibilisation, relayer les informations vérifiées ou préparer un soutien financier. Consultez les pages <a href="/benevolat/">Bénévolat</a> et <a href="/don/">Faire un don</a>.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="wrap reveal">
+      <div class="cta-band">
+        <div>
+          <p class="eyebrow">À votre rythme</p>
+          <h2>Un premier pas suffit</h2>
+          <p>Écrire, donner un peu de temps, ou soutenir une action. Choisissez ce qui est possible aujourd’hui.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="/contact/">Nous contacter</a>
+          <a class="btn btn-pink" href="/don/">Faire un don</a>
+          <a class="btn btn-light" href="/benevolat/">Devenir bénévole</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white section-tight-top">
+    <div class="wrap reveal">
+      <div class="newsletter">
+        <div>
+          <p class="eyebrow">Rester informé</p>
+          <h2>Des nouvelles utiles, sans vous presser</h2>
+          <p>Laissez votre e-mail si vous souhaitez recevoir les campagnes et les articles. Rien n’est envoyé dans cette maquette.</p>
+        </div>
+        <form id="news-form" data-validate autocomplete="off">
+          <label class="sr-only" for="news-email">Adresse e-mail</label>
+          <input id="news-email" type="email" autocomplete="email" maxlength="254" placeholder="Votre e-mail" required />
+          <button class="btn btn-primary" type="submit">Je m’inscris</button>
+        </form>
+      </div>
+      <p id="news-status" class="notice notice-ok mt-md" hidden role="status" data-form-status>Merci. Dans cette maquette, votre adresse n’a pas été enregistrée.</p>
+    </div>
+  </section>
+</BaseLayout>

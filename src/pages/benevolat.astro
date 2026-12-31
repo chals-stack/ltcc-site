@@ -1,0 +1,99 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import Picture from "../components/Picture.astro";
+import { pageSeo } from "../data/seo";
+const seo = pageSeo.agir;
+---
+<BaseLayout
+  title="Bénévolat et agir"
+  description={seo.description}
+  image={seo.image}
+  imageAlt={seo.imageAlt}
+  crumbs={[{ href: "/", label: "Accueil" }, { label: "Agir" }]}
+>
+  <PageHero
+    eyebrow="Je veux aider"
+    title="Votre temps peut alléger un chemin"
+    lead="Aider ne demande pas d’être soignant. Écouter, accueillir, sensibiliser : chaque rôle se prépare, avec respect."
+    image="/images/women-together-800.webp"
+    imageAlt="Femmes souriantes ensemble, photographie d’illustration."
+    badgeTitle="Chaque geste compte"
+    badgeText="Écouter, accueillir, sensibiliser."
+    note="Les missions réelles sont à confirmer par la LTCC."
+  />
+
+  <section class="section">
+    <div class="wrap cards-3 reveal">
+      <article class="card">
+        <Picture src="/images/home-visit-800.webp" alt="Visite solidaire, photographie d’illustration." width={800} height={534} />
+        <div class="card-body">
+          <h2>Présence</h2>
+          <p>Visites, accueil, écoute. Toute présence auprès d’une personne malade suppose discrétion.</p>
+        </div>
+      </article>
+      <article class="card">
+        <Picture src="/images/community-walk-800.webp" alt="Familles réunies, photographie d’illustration." width={800} height={531} />
+        <div class="card-body">
+          <h2>Actions de terrain</h2>
+          <p>Campagnes, collectes, sensibilisation. Les dates 2026 sont à confirmer.</p>
+        </div>
+      </article>
+      <article class="card">
+        <Picture src="/images/volunteer-help-800.webp" alt="Aide bénévole, photographie d’illustration." width={800} height={534} />
+        <div class="card-body">
+          <h2>Compétences</h2>
+          <p>Communication, traduction, logistique, ou santé si vous êtes professionnel.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="wrap cards-2">
+      <div>
+        <h2>Ce que nous vous demanderons</h2>
+        <ul>
+          <li>Respecter la confidentialité des personnes rencontrées.</li>
+          <li>Ne pas donner de conseil médical si vous n’êtes pas habilité.</li>
+          <li>Ne pas photographier une personne sans son accord.</li>
+          <li>Signaler toute difficulté à un responsable de la Ligue.</li>
+        </ul>
+        <p>Un engagement écrit de confidentialité sera demandé avant toute mission impliquant des données de santé. <span class="badge badge-warn">Procédure à confirmer par la LTCC</span></p>
+      </div>
+      <form class="form-card" id="volunteer-form" data-validate autocomplete="off">
+        <h2>Proposer mon aide</h2>
+        <p class="notice">Formulaire de démonstration : rien n’est envoyé.</p>
+        <div class="field">
+          <label for="v-name">Nom et prénom</label>
+          <input id="v-name" type="text" autocomplete="name" maxlength="120" required />
+        </div>
+        <div class="field">
+          <label for="v-email">E-mail</label>
+          <input id="v-email" type="email" autocomplete="email" maxlength="254" required />
+        </div>
+        <div class="field">
+          <label for="v-phone">Téléphone</label>
+          <input id="v-phone" type="tel" autocomplete="tel" maxlength="30" />
+        </div>
+        <div class="field">
+          <label for="v-role">Je souhaite aider en</label>
+          <select id="v-role">
+            <option>Accueil et écoute</option>
+            <option>Sensibilisation</option>
+            <option>Logistique des campagnes</option>
+            <option>Compétence professionnelle</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="v-msg">Quelques mots, si vous le souhaitez</label>
+          <textarea id="v-msg" rows="4" maxlength="1000"></textarea>
+          <span class="hint">N’indiquez pas d’information médicale vous concernant ou concernant un proche.</span>
+        </div>
+        <label class="check"><input id="v-privacy" type="checkbox" required /><span>J’ai lu la <a href="/politique-de-confidentialite/">politique de confidentialité</a>.</span></label>
+        <button class="btn btn-primary" type="submit">Envoyer ma proposition</button>
+        <p id="v-status" hidden class="notice notice-ok" role="status" data-form-status>Merci. Dans cette maquette, votre message n’a pas été transmis.</p>
+      </form>
+    </div>
+  </section>
+</BaseLayout>

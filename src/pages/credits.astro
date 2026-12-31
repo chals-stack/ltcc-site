@@ -1,0 +1,38 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { photoCredits } from "../data/site";
+import { pageSeo } from "../data/seo";
+const seo = pageSeo.credits;
+---
+<BaseLayout title="Crédits photos" description={seo.description} image={seo.image} imageAlt={seo.imageAlt} crumbs={[{ href: "/", label: "Accueil" }, { label: "Crédits photos" }]}>
+  <PageHero
+    eyebrow="Transparence"
+    title="Crédits photos"
+    lead="Ces photographies sont des images libres. Elles illustrent la solidarité et la joie. Elles ne montrent pas des patients de la LTCC."
+    image="/images/friends-joy-800.webp"
+    imageAlt="Amies souriantes, photographie d’illustration."
+  />
+  <section class="section">
+    <div class="wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Tableau">
+        <table>
+          <thead>
+            <tr><th>Image</th><th>Sujet</th><th>Source</th><th>Licence</th></tr>
+          </thead>
+          <tbody>
+            {photoCredits.map((photo) => (
+              <tr>
+                <td>{photo.file}</td>
+                <td>{photo.note}</td>
+                <td>{photo.source}</td>
+                <td>{photo.license}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-md">Aucun logo de partenaire n’est reproduit sur le site, faute de fichiers officiels et de droits confirmés.</p>
+    </div>
+  </section>
+</BaseLayout>

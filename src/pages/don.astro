@@ -1,0 +1,80 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { pageSeo } from "../data/seo";
+const seo = pageSeo.don;
+---
+<BaseLayout
+  title="Faire un don"
+  description={seo.description}
+  image={seo.image}
+  imageAlt={seo.imageAlt}
+  crumbs={[{ href: "/", label: "Accueil" }, { label: "Faire un don" }]}
+>
+  <PageHero
+    eyebrow="Faire un don"
+    title="Un geste libre, à votre mesure"
+    lead="Votre soutien peut aider le dépistage, l’accompagnement et les familles. Aucun paiement n’est effectué dans cette maquette."
+    image="/images/family-studio-800.webp"
+    imageAlt="Parents et enfant souriants, photographie d’illustration."
+    badgeTitle="Un geste libre"
+    badgeText="Donner, c’est aussi marcher avec les familles."
+  />
+
+  <section class="section">
+    <div class="wrap cards-2">
+      <div>
+        <h2>À quoi un don peut servir</h2>
+        <ul>
+          <li>Des actions de sensibilisation et de dépistage.</li>
+          <li>Des kits, des visites et un appui aux familles.</li>
+          <li>Des prothèses mammaires, lorsque des dons le permettent.</li>
+          <li>L’aide aux enfants malades, selon les besoins exprimés par les soignants.</li>
+        </ul>
+        <p>Un compte bancaire a été publié dans un communiqué de 2025. Il n’est pas reproduit ici tant que la LTCC ne l’a pas confirmé. <span class="badge badge-warn">À confirmer par la LTCC</span></p>
+      </div>
+      <form class="form-card" id="don-form" data-validate autocomplete="off">
+        <h2>Choisir un montant</h2>
+        <p class="notice">Aucun paiement réel. Ne saisissez pas de numéro de carte.</p>
+        <div class="amount-grid" role="group" aria-label="Montants proposés">
+          <button type="button" data-amount="5000" aria-pressed="false">5 000 F</button>
+          <button type="button" data-amount="10000" aria-pressed="true">10 000 F</button>
+          <button type="button" data-amount="25000" aria-pressed="false">25 000 F</button>
+          <button type="button" data-amount="50000" aria-pressed="false">50 000 F</button>
+          <button type="button" data-amount="100000" aria-pressed="false">100 000 F</button>
+          <button type="button" data-amount="other" aria-pressed="false">Autre</button>
+        </div>
+        <div class="field">
+          <label for="amount">Montant en francs CFA</label>
+          <input id="amount" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="9" autocomplete="off" value="10000" required min="1000" />
+        </div>
+        <div class="field">
+          <label for="d-name">Nom, si vous souhaitez être remercié</label>
+          <input id="d-name" type="text" autocomplete="name" maxlength="120" />
+        </div>
+        <div class="field">
+          <label for="d-email">E-mail</label>
+          <input id="d-email" type="email" autocomplete="email" maxlength="254" />
+        </div>
+        <label class="check"><input id="d-news" type="checkbox" /><span>Je souhaite recevoir des nouvelles de la Ligue. Ce choix est facultatif.</span></label>
+        <label class="check"><input id="d-privacy" type="checkbox" required /><span>J’ai lu la <a href="/politique-de-confidentialite/#dons">politique de confidentialité</a>, section dons.</span></label>
+        <button class="btn btn-pink" type="submit">Continuer, sans payer</button>
+        <p id="d-status" class="notice notice-ok" hidden role="status" data-form-status>Merci pour votre intention. Cette maquette n’encaisse aucun don.</p>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+<script>
+  const amount = document.getElementById("amount") as HTMLInputElement | null;
+  document.querySelectorAll<HTMLButtonElement>("[data-amount]").forEach((button) => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll("[data-amount]").forEach((item) => item.setAttribute("aria-pressed", "false"));
+      button.setAttribute("aria-pressed", "true");
+      if (amount && button.dataset.amount !== "other") amount.value = button.dataset.amount || "";
+      if (amount && button.dataset.amount === "other") {
+        amount.value = "";
+        amount.focus();
+      }
+    });
+  });
+</script>

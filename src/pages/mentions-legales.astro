@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { pageSeo } from "../data/seo";
+const seo = pageSeo.mentions;
+---
+<BaseLayout title="Mentions légales" description={seo.description} image={seo.image} imageAlt={seo.imageAlt} crumbs={[{ href: "/", label: "Accueil" }, { label: "Mentions légales" }]}>
+  <PageHero
+    eyebrow="Confiance"
+    title="Mentions légales"
+    lead="Voici qui porte ce site, et ce qui reste encore à confirmer avec la Ligue."
+    image="/images/elder-smile-800.webp"
+    imageAlt="Homme souriant, photographie d’illustration."
+    badgeTitle="Transparence"
+    badgeText="Les points encore ouverts sont signalés."
+  />
+
+  <section class="section">
+    <div class="wrap legal prose">
+      <h2>Éditeur</h2>
+      <p>Ligue Togolaise Contre le Cancer (LTCC). Président présenté par la presse : Stéphan AWITY, également directeur exécutif d’Espérance et Vie Nouvelle.</p>
+      <p>Forme juridique, numéro de récépissé et siège officiel : <span class="badge badge-warn">À confirmer par la LTCC</span></p>
+      <p>Adresse d’annuaire relevée : Atikoumé, 06 BP 7604, Lomé. Adresse publiée dans un communiqué de 2025 : 89 rue, Bè Klikamé, immeuble n° 60, Lomé. <span class="badge badge-warn">À confirmer par la LTCC</span></p>
+      <p>Téléphones : (+228) 22 39 46 91 et (+228) 90 15 91 94, issus d’un annuaire et à confirmer. Numéros de campagne 2025 : 90 15 91 94, 90 18 23 67, 90 04 88 34.</p>
+      <p>E-mail : ltcc.cancertogo@gmail.com. <span class="badge badge-warn">À confirmer par la LTCC</span></p>
+
+      <h2>Directeur de la publication</h2>
+      <p><span class="badge badge-warn">À confirmer par la LTCC</span></p>
+
+      <h2>Conception</h2>
+      <p>Maquette préparée pour l’Agence Créative Digitiva, dans le cadre d’une présentation à la LTCC.</p>
+
+      <h2>Hébergement</h2>
+      <p>Hébergeur définitif : <span class="badge badge-warn">À confirmer par la LTCC</span>. Cette version est une prévisualisation.</p>
+
+      <h2>Propriété</h2>
+      <p>Les textes originaux de cette maquette sont destinés à la LTCC. Les photographies sont créditées sur la page <a href="/credits/">Crédits photos</a>. Les sources externes restent la propriété de leurs auteurs.</p>
+
+      <h2>Données personnelles</h2>
+      <p>Voir la <a href="/politique-de-confidentialite/">politique de confidentialité</a>. Autorité de contrôle : IPDCP, Agoè 2 Lions, Lomé, contact@ipdcp.tg.</p>
+    </div>
+  </section>
+</BaseLayout>

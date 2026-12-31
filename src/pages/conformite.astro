@@ -1,0 +1,83 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { pageSeo } from "../data/seo";
+const seo = pageSeo.conformite;
+---
+<BaseLayout
+  title="Règles et conformité"
+  description={seo.description}
+  image={seo.image}
+  imageAlt={seo.imageAlt}
+  crumbs={[{ href: "/", label: "Accueil" }, { label: "Règles et conformité" }]}
+>
+  <PageHero
+    eyebrow="Confiance"
+    title="Règles et conformité"
+    lead="Les engagements qui protègent les personnes : éthique, information médicale, modération, accessibilité et méthode éditoriale."
+    image="/images/senior-smile-800.webp"
+    imageAlt="Homme âgé souriant, photographie d’illustration."
+    badgeTitle="Le respect d’abord"
+    badgeText="Éthique, écoute et information prudente."
+  />
+
+
+  <section class="section">
+    <div class="wrap legal prose">
+      <h2 id="ethique">Charte éthique</h2>
+      <p>La Ligue place la dignité de la personne avant la visibilité de l’association. Une personne malade n’est pas un symbole de campagne. Son histoire, son corps et ses choix lui appartiennent.</p>
+      <ul>
+        <li>Écouter sans juger, et respecter le refus de parler.</li>
+        <li>Ne pas promettre une guérison, un financement ou un rendez-vous qui n’est pas confirmé.</li>
+        <li>Ne pas utiliser la peur pour obtenir un don ou une inscription.</li>
+        <li>Traiter les femmes et les hommes avec la même attention, y compris pour les cancers encore trop tus.</li>
+        <li>Protéger les enfants et demander l’accord des représentants légaux.</li>
+        <li>Refuser tout avantage qui compromettrait l’indépendance de l’information.</li>
+        <li>Distinguer clairement un fait sourcé, une estimation et une illustration.</li>
+      </ul>
+      <p>Les bénévoles et les personnes qui parlent au nom de la Ligue sont tenus par cette charte. Un manquement peut conduire à l’arrêt d’une mission.</p>
+
+      <h2 id="medical">Avertissement médical</h2>
+      <p>Les informations de ce site ne remplacent pas l’avis, le diagnostic ou le traitement d’un médecin. Elles ne permettent pas de savoir si un symptôme est un cancer. Elles ne recommandent pas un médicament, une dose ou l’arrêt d’un traitement.</p>
+      <p>Les sources internationales, comme l’OMS ou l’American Cancer Society, décrivent des repères généraux. Elles ne sont pas automatiquement les recommandations officielles du Togo. En cas de différence, l’avis de votre équipe soignante et les consignes des autorités sanitaires togolaises priment pour votre situation.</p>
+      <p>En cas d’urgence, contactez un service de santé. Le formulaire du site n’est pas surveillé comme une permanence médicale, et dans cette maquette il n’envoie aucun message.</p>
+
+      <h2 id="moderation">Règles de modération</h2>
+      <p>Le site n’ouvre pas encore de commentaires publics. Si des messages, témoignages ou contributions sont reçus, ils pourront être refusés ou retirés lorsqu’ils :</p>
+      <ul>
+        <li>révèlent l’état de santé d’une personne sans droit de le faire ;</li>
+        <li>contiennent une injure, une menace, une discrimination ou un harcèlement ;</li>
+        <li>diffusent une fausse information médicale dangereuse ;</li>
+        <li>font la promotion d’un produit de santé sans cadre légal ;</li>
+        <li>usurpent l’identité de la Ligue ou d’un soignant ;</li>
+        <li>exposent un mineur.</li>
+      </ul>
+      <p>La modération vise à protéger, pas à empêcher les questions difficiles. Une critique argumentée de la Ligue peut être entendue. Une demande de retrait d’un témoignage par la personne concernée est traitée en priorité.</p>
+
+      <h2 id="accessibilite">Déclaration d’accessibilité</h2>
+      <p>La LTCC souhaite un site utilisable par le plus grand nombre, y compris les personnes fatiguées, âgées, malvoyantes, ou naviguant au clavier. L’objectif visé est le niveau AA des règles pour l’accessibilité des contenus web, WCAG 2.2.</p>
+      <p>Mesures déjà prévues dans cette version : langue de la page indiquée, lien d’évitement, contrastes renforcés, focus visible, textes de remplacement, titres structurés, formulaires étiquetés, respect de la préférence de réduction des animations, et mise en page adaptable au téléphone.</p>
+      <p>Limites connues : certaines photographies sont illustratives et leur description pourrait être enrichie ; les documents longs demandent un effort de lecture ; l’accessibilité réelle devra être auditée après mise en ligne définitive. Cette déclaration sera mise à jour après cet audit. <span class="badge badge-warn">Audit à confirmer</span></p>
+      <p>Pour signaler un obstacle, utilisez la page Contact et indiquez la page concernée, le problème rencontré et le moyen par lequel vous naviguez.</p>
+
+      <h2 id="editorial">Politique éditoriale du blog</h2>
+      <p>Le blog informe. Il ne remplace pas une consultation et ne publie pas de conseil personnalisé.</p>
+      <ul>
+        <li>Chaque article indique une date, un temps de lecture, une catégorie et ses sources.</li>
+        <li>Un chiffre n’est publié que s’il figure dans une source citée. Les estimations GLOBOCAN et les chiffres de plaidoyer de la Ligue sont présentés séparément.</li>
+        <li>Une citation n’est reprise que si elle a été lue dans la source. Sinon, le propos est résumé.</li>
+        <li>Les sources privilégiées sont l’OMS, le CIRC, l’UICC, l’Institut national du cancer, l’American Cancer Society, des revues évaluées par les pairs, le ministère de la Santé et la presse togolaise pour les activités locales.</li>
+        <li>Une source secondaire n’est utilisée que si la source primaire n’est pas accessible, et cela est dit.</li>
+        <li>Une erreur signalée est corrigée, et la correction importante est mentionnée.</li>
+        <li>Les contenus ne sont pas sponsorisés dans cette version. Si un partenariat éditorial existe plus tard, il sera indiqué.</li>
+      </ul>
+      <p>La relecture éditoriale définitive appartient à la LTCC. <span class="badge badge-warn">Responsable éditorial à confirmer</span></p>
+
+      <h2 id="conformite">Conformité</h2>
+      <p>Le site s’inscrit dans le respect de la loi togolaise n° 2019-014 du 29 octobre 2019 relative à la protection des données à caractère personnel. Les traitements réels devront faire l’objet des formalités requises auprès de l’IPDCP avant leur mise en œuvre.</p>
+      <p>Les données de santé ne sont pas collectées par les formulaires de cette maquette. Toute collecte future exigera une information claire, une base légale, et, lorsque la loi le demande, un consentement écrit.</p>
+      <p>Les mentions d’identité, d’adresse, de téléphone et de statut juridique restent à confirmer. Elles ne doivent pas être reprises comme un extrait de récépissé.</p>
+      <p>Voir aussi la <a href="/politique-de-confidentialite/">politique de confidentialité</a>, les <a href="/cgu/">conditions d’utilisation</a> et les <a href="/mentions-legales/">mentions légales</a>.</p>
+    </div>
+  </section>
+</BaseLayout>
